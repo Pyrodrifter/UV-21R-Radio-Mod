@@ -103,17 +103,30 @@ and scores stay.
 
 **5. Unplug the cable before you transmit**, and always have an antenna or a dummy load fitted.
 
-### Channels
+## The CPS
 
-CHIRP no longer works with the radio after flashing. Edit channels on the radio with CHAN MGR, or use the
-[AR-5RM Radio Mod CPS](https://github.com/Pyrodrifter/AR-5RM-Radio-Mod#the-cps) set to **UV-21R NRF**. The CPS has a
-profile for this radio, but it hasn't been tried on one yet, so make a backup first:
-`python tools/backup_radio.py COM7 backup/radio`.
+CHIRP no longer works with the radio after flashing. Use [UV-21R_CPS.html](UV-21R_CPS.html) instead: one file that
+edits channels, radio settings, side keys, the startup picture and tone, and themes, and installs the nine apps.
+
+![The CPS with the nine apps chosen](docs/screenshots/cps.png)
+
+1. Download it from the [latest release](https://github.com/Pyrodrifter/UV-21R-Radio-Mod/releases/latest) and open it
+   in Chrome or Edge. It works offline, and is set to **UV-21R NRF** when it opens.
+2. Turn the radio on, plug in the cable, choose **Read radio** and pick the cable's port.
+3. Make your changes and write them. It saves a backup of the radio first.
+
+> **It hasn't been tried on a real UV-21R yet**, only against a simulated radio. Make a backup first:
+> `python tools/backup_radio.py COM7 backup/radio`. To flash firmware, use the steps above.
+
+You can also edit channels on the radio itself with CHAN MGR.
+
+It is the [AR-5RM Radio Mod CPS](https://github.com/Pyrodrifter/AR-5RM-Radio-Mod#the-cps) with this radio's apps and
+firmware in it. [cps/build_cps.py](cps/build_cps.py) makes it from that page.
 
 ### Lists and passes
 
-RADIO WATCH's lists and SATELLITE RX's passes come from the CPS, and its UV-21R profile doesn't have those two
-pages yet. Until it does, both apps open but have nothing to work with.
+RADIO WATCH's lists and SATELLITE RX's passes come from the CPS, and it doesn't have those two pages for the
+UV-21R yet. Until it does, both apps open but have nothing to work with.
 
 **Never install apps made for the UV-5RM or AR-5RM.** They are laid out for another screen, and some drive the RF
 chip on pins that are keypad lines here.
