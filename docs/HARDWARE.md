@@ -70,6 +70,8 @@ averaged, in dB:
   and `0xD7` for Low, or `0xC3` from 155 to 175 MHz.
 - **Calibration** is in storage at `0xF000` (High), `0xF040` (Mid) and `0xF080` (Low). `0x00` or `0xFF` there means blank, and
   the firmware then refuses to transmit.
+- **Microphone gain** is RF chip register `0x7D`, bits 4:0. Keep the upper bits at Baofeng's `0xE940` (its start value is
+  `0xE952`). With `0xE920`, as in v1.0.0 and v1.0.1, the carrier was sent without voice.
 - **Battery table** at `0xF200`. Below its first entry the UV-K6 firmware refuses to transmit, and so does this one.
 - **Tones** can put the RF chip in its transmit state on their own. The firmware allows them only after the
   normal transmit start, which turns the receive switches off.

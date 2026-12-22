@@ -555,8 +555,11 @@ const DEVIATION_VALUE: u16 = 0x3516;
 #[cfg(not(feature = "ar5rm-nrf"))]
 const MIC_SENS_VALUE: u16 = 0xE97F;
 /// AR-5RM: BK4819-class REG_7D, mic sensitivity in bits 4:0.
-#[cfg(feature = "ar5rm-nrf")]
+#[cfg(all(feature = "ar5rm-nrf", not(feature = "uv21r-nrf")))]
 const MIC_SENS_VALUE: u16 = 0xE920;
+/// UV-21R: Baofeng's value, whose drivers only ever change bits 4:0.
+#[cfg(feature = "uv21r-nrf")]
+const MIC_SENS_VALUE: u16 = 0xE952;
 const DAC_GAIN: u16 = 15;
 
 pub struct Fd6818<'a> {
