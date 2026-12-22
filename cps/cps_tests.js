@@ -56,3 +56,28 @@ test("offers the startup pictures in cps/pictures, for this radio only", () => {
   }
   return run(`radioChoice = "uv21r"; assert.ok(has("allApps")); assert.equal(artSize().width, 128); assert.equal(artSize().height, 160); radioChoice = "ar5rm"; assert.ok(!has("allApps"));`);
 });
+const animations = [...page.matchAll(/data-animation="([^"]+)"><img src="data:image\/gif;base64,([^"]+)"/g)];
+test("offers the animations in cps/animations, which fit the radio's format pixel for pixel", () => {
+  assert.deepEqual(animations.map(m => m[1] + ".gif").sort(), fs.readdirSync(path.join(root, "cps", "animations")).sort());
+  for (const [, name, data] of animations) assert.ok(Buffer.from(data, "base64").equals(fs.readFileSync(path.join(root, "cps", "animations", name + ".gif"))), name);
+  return run(`
+    radioChoice = "uv21r"; animFit(); assert.equal(ANIM_W, 128); assert.equal(ANIM_H, 160); assert.ok(has("animation"));
+    for (const name of ${JSON.stringify(animations.map(m => m[1]))}) {
+      const gif = animGif(file("cps/animations/" + name + ".gif")), plan = animPlan({ durations: gif.durations, start: 0, end: 3840, max: 64 });
+      assert.equal(gif.width + "x" + gif.height, "64x80"); assert.equal(plan.count, 64); assert.equal(plan.units, 6);
+      const frames = [], want = [];
+      gif.play(rgba => {
+        frames.push(animQuantize(animResample(rgba, 64, 80, 64, 80, "fit"), 64, 80, { dither: true, previous: frames.at(-1) }));
+        want.push(Uint16Array.from({ length: 5120 }, (_, p) => (rgba[p * 4] >> 3) << 11 | (rgba[p * 4 + 1] >> 2) << 5 | rgba[p * 4 + 2] >> 3));
+      });
+      const region = animEncode({ frames, units: 6, repeats: 1, scale: 2 }), doc = animDecode(region);
+      assert.ok(region.length <= ANIM_CLAIM_AT);
+      for (const f of [0, 20, 63]) { const screen = animScreen(doc, f); for (let y = 0; y < 160; y++) for (let x = 0; x < 128; x++) if (screen[y * 128 + x] !== want[f][(y >> 1) * 64 + (x >> 1)]) throw new Error(name + " frame " + f); }
+      assert.ok(sameBytes(animUnpack(animPack(region)), region));
+      if (name === "liftoff") {
+        const packed = animPack(region); radioChoice = "ar5rm"; assert.ok(animFit()); assert.equal(ANIM_W, 160);
+        assert.throws(() => animUnpack(packed), /for the AR-5RM/); radioChoice = "uv21r"; animFit();
+      }
+    }
+  `);
+});

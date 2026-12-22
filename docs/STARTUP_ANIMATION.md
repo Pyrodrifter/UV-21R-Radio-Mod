@@ -1,6 +1,6 @@
 # Startup animation format
 
-The AR-5RM build can play a short animation in place of the still startup picture. The CPS writes it, the
+The AR-5RM and UV-21R builds can play a short animation in place of the still startup picture. The CPS writes it, the
 firmware plays it. All numbers are little-endian.
 
 ## Where it lives
@@ -24,7 +24,7 @@ Header chunk:
 | 4 | Frame count: 1..16 at scale 1, 1..64 at scale 2 |
 | 5 | Time per frame in 10 ms units, 3..200 |
 | 6 | Times to play, 1..10 |
-| 7 | Scale: 1 = 160x128 frames, 2 = 80x64 frames with every pixel doubled |
+| 7 | Scale: 1 = 160x128 frames, 2 = 80x64 frames with every pixel doubled. On the UV-21R's upright screen, 128x160 and 64x80 |
 | 8.. | `0xFF` |
 
 A frame is 4 bits per pixel, rows top to bottom, the high nibble first: 10,240 bytes at scale 1 and 2,560

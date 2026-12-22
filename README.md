@@ -20,7 +20,7 @@
   including the centre OK key and the third side key.
 - **Names you can read:** the channel name is the biggest thing on the home screen.
 - **Nine apps** in slots you can fill as you like, from channel editing to Snake.
-- **Edit it on your PC:** one offline page handles channels, settings, themes and the startup picture.
+- **Edit it on your PC:** one offline page handles channels, settings, themes, the startup picture and startup animations.
 
 > [!WARNING]
 > **There is no way back to the factory firmware.** No copy of it has been published. The radio's bootloader is not
@@ -88,7 +88,7 @@ If yours says anything else, **don't flash it**. The "UV-21R V2" with an RDA1846
 | Status | What |
 |---|---|
 | **Checked on the radio** | FM, VHF and UHF receive, airband AM, FM broadcast, transmit with voice on VHF and UHF, every key, the light, the red and green LEDs, switching off, and saving settings and channels |
-| **Checked on the radio** | The CPS: reading and writing channels, settings, themes, the startup picture and an app, each read back and compared, and flashing the firmware |
+| **Checked on the radio** | The CPS: reading and writing channels, settings, themes, the startup picture, a startup animation and an app, each read back and compared, and flashing the firmware |
 | **Not measured** | **Transmit power.** Low, Mid and High use the radio's own factory calibration and Baofeng's drive settings, but nobody has put a power meter on it. Only Low has been listened to |
 | **Not tested** | **The low-battery limit.** Below about 6.0 V the radio shows `TX PROHIBITED` instead of transmitting, by the same rule as Baofeng's UV-K6 firmware. It hasn't been tried with a flat battery |
 | **Not tested** | TEXT, RADIO WATCH and SATELLITE RX on the air |
@@ -173,12 +173,18 @@ that edits channels, radio settings, side keys, the startup picture and tone, an
 
 You can also edit channels on the radio itself with CHAN MGR.
 
-### Startup pictures
+### Startup pictures and animations
 
-Five pictures made for the UV-21R's screen are built in. Open **Appearance**, choose **Read appearance**, pick one
+Ten pictures made for the UV-21R's screen are built in. Open **Appearance**, choose **Read appearance**, pick one
 and choose **Write and verify**. You can also use a picture of your own.
 
-![Startup pictures: Sunset tower, Carrier, Radar, Night pass and Beacon](docs/screenshots/pictures.png)
+![Startup pictures: Sunset tower, Carrier, Radar, Night pass, Beacon, City lights, Aurora, Ground station, Terminal and Operator](docs/screenshots/pictures.png)
+
+The radio can also play an animation when it starts, in place of the picture. Open **Startup animation**, pick one
+and choose **Write to radio**, or make your own from a GIF, pictures or a short video. **Remove from radio** brings
+the picture back. Pressing the power key skips it.
+
+![Startup animations: Liftoff, Campfire, Visitors and Lighthouse](docs/screenshots/animations.gif)
 
 ### Lists and passes
 

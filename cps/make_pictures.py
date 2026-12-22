@@ -1,7 +1,9 @@
 """Draw the startup pictures in cps/pictures, for the UV-21R's upright 128x160 screen.
 
-Needs Pillow and the Bahnschrift font that comes with Windows. Colors are dithered to the 65,536 the screen has.
+Needs Pillow, numpy and the Bahnschrift font that comes with Windows. The pixel art ones are in
+pixel_pictures.py. The others are dithered to the 65,536 colors the screen has.
 """
+from pixel_pictures import PIXEL_PICTURES
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
 import math,random
 from pathlib import Path
@@ -107,3 +109,4 @@ def screen_colors(im):
 if __name__=="__main__":
     folder=Path(__file__).resolve().parent/"pictures"; folder.mkdir(exist_ok=True)
     for name,draw in P.items(): screen_colors(draw()).save(folder/(name.lower().replace(" ","-")+".png"),optimize=True)
+    for name,draw in PIXEL_PICTURES.items(): Image.fromarray(draw().rgb()).save(folder/(name.lower().replace(" ","-")+".png"),optimize=True)

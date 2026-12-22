@@ -3,7 +3,8 @@
   build_cps.py PATH/TO/AR-5RM_CPS.html
 
 The page comes from https://github.com/Pyrodrifter/AR-5RM-Radio-Mod at SOURCE_COMMIT. This edition starts set to the
-UV-21R, carries the nine apps from apps/ and the startup pictures from cps/pictures/, and offers this project's firmware. Everything else is that page as it is.
+UV-21R, carries the nine apps from apps/, the startup pictures from cps/pictures/ and the
+animations from cps/animations/, and offers this project's firmware. Everything else is that page as it is.
 """
 
 import base64
@@ -17,7 +18,9 @@ SOURCE_SHA256 = "6e7da741e12dd69593e070ccba6804025fcc736c9e5883621f6529f47e69a99
 VERSION, DATE = "v1.0.2", "2026-12-22"
 FIRMWARE_COMMIT = "4a40f0217adb1263dba4e9cfc1c70bddffa309a8"
 OLD_FIRMWARE = {"48ca2a1c7e9ef856cbda028bcc13ecb23a9e033138df227d0bbefac6e1ea91b2": "UV-21R Radio Mod v1.0.1, which transmits without voice"}
-PICTURES = {"sunset-tower": "Sunset tower", "carrier": "Carrier", "radar": "Radar", "night-pass": "Night pass", "beacon": "Beacon"}
+PICTURES = {"sunset-tower": "Sunset tower", "carrier": "Carrier", "radar": "Radar", "night-pass": "Night pass", "beacon": "Beacon",
+            "city-lights": "City lights", "aurora": "Aurora", "ground-station": "Ground station", "terminal": "Terminal", "operator": "Operator"}
+ANIMATIONS = {"liftoff": "Liftoff", "campfire": "Campfire", "visitors": "Visitors", "lighthouse": "Lighthouse"}
 APPS = ["settings", "text", "chan mgr", "search qt scan", "radio watch", "satellite rx", "arcade", "puzzles", "fm"]
 
 root = Path(__file__).resolve().parent.parent
@@ -99,6 +102,55 @@ swap('onFile("appearanceBackup", appearanceStatus,', """for (const button of $("
   renderAppearance();
 });
 onFile("appearanceBackup", appearanceStatus,""")
+
+# The startup animation page, for this screen too: the same number of pixels and bytes, but 128 wide and 160 tall.
+swap('has: ["background", "fourThemes", "sideKey2", "allApps"] },', 'has: ["background", "fourThemes", "animation", "sideKey2", "allApps"] },')
+swap("const ANIM_W = 160, ANIM_H = 128, ANIM_COLORS = 16;", "let ANIM_W = 160, ANIM_H = 128;                    // the chosen radio's screen, set by animFit()\nconst ANIM_COLORS = 16;")
+swap('const ANIM_FILE = "ar-5rm-startup-animation-v1";', """const animFile = () => ANIM_W === 128 ? "uv-21r-startup-animation-v1" : "ar-5rm-startup-animation-v1";
+/* True if the screen's shape changed. */
+function animFit() {
+  const { width, height } = artSize();
+  if (width === ANIM_W && height === ANIM_H) return false;
+  ANIM_W = width; ANIM_H = height;
+  return true;
+}""")
+swap("JSON.stringify({ format: ANIM_FILE,", "JSON.stringify({ format: animFile(),")
+swap("if (doc?.format !== ANIM_FILE) throw new Error(\"Choose a startup animation file saved by this CPS.\");", "if (doc?.format !== animFile()) throw new Error(`Choose a startup animation file saved by this CPS for the ${profile().name}.`);")
+swap("/* One frame as the radio's 160x128 RGB565 pixels. */", "/* One frame as the radio's RGB565 pixels. */")
+swap("""  const button = (text, run, className = "") => animEl(""", """  animFit();
+  const button = (text, run, className = "") => animEl(""")
+swap('[[1, "Full", "160 × 128, up to 16 frames"], [2, "Half", "80 × 64, up to 64 frames"]]', '[[1, "Full", `${ANIM_W} × ${ANIM_H}, up to 16 frames`], [2, "Half", `${ANIM_W / 2} × ${ANIM_H / 2}, up to 64 frames`]]')
+swap("  element.replaceChildren(animEl(\"div\", { className: \"anim-panel\" },", "  element.replaceChildren(animEl(\"div\", { className: \"anim-panel\" + (ANIM_H > ANIM_W ? \" anim-tall\" : \"\") },")
+swap("  return { refresh: sync, dirty: () => changed };\n}", """  /* Another radio with another screen: the open animation can't be used there, so start over. */
+  const refresh = () => {
+    if (active || building || !animFit()) return sync();
+    clearTimeout(buildTimer);
+    source?.close();
+    modules.animation = mountAnimation(element, host);
+  };
+  return { refresh, dirty: () => changed, open: openMedia };
+}""")
+swap(".anim-empty { position: absolute;", ".anim-tall .anim-main { grid-template-columns: 262px minmax(0, 1fr); }\n.anim-panel.anim-tall .anim-screen { aspect-ratio: 262 / 324; }\n.anim-panel.anim-tall .anim-strip canvas { width: 32px; height: 40px; }\n.anim-empty { position: absolute;")
+swap("@container anim (max-width: 680px) { .anim-main { grid-template-columns: minmax(0, 1fr); }", "@container anim (max-width: 680px) { .anim-main, .anim-tall .anim-main { grid-template-columns: minmax(0, 1fr); } .anim-tall .anim-stage { max-width: 262px; }")
+moving = "".join(f"""
+            <button type="button" data-animation="{name}"><img src="data:image/gif;base64,{base64.b64encode((root / "cps" / "animations" / f"{name}.gif").read_bytes()).decode("ascii")}" width="64" height="80" alt=""><span>{title}</span></button>"""
+                 for name, title in ANIMATIONS.items())
+swap('<div id="animationPane" hidden><div id="animationPanel" class="panel pad"></div></div>', f"""<div id="animationPane" hidden>
+        <section class="artwork" data-has="allApps" aria-labelledby="readyAnimationsTitle">
+          <h3 id="readyAnimationsTitle">Made for the UV-21R</h3>
+          <div id="readyAnimations" class="ready-pictures ready-animations" role="group" aria-labelledby="readyAnimationsTitle">{moving}
+          </div>
+        </section>
+        <div id="animationPanel" class="panel pad"></div>
+      </div>""")
+swap(".ready-pictures img { display: block; border-radius: 4px; }\n", """.ready-pictures img { display: block; border-radius: 4px; image-rendering: pixelated; }
+#animationPane .artwork:not([hidden]) + .panel { margin-top: 16px; }
+.ready-animations { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+""")
+swap('for (const id of ["updatesPanel", "animationPanel"]) for', """for (const button of $("readyAnimations").querySelectorAll("button")) button.addEventListener("click", () => {
+  if (!busy) modules.animation.open?.([new File([fromBase64(button.querySelector("img").src.split(",")[1])], button.textContent.trim() + ".gif", { type: "image/gif" })]);
+});
+for (const id of ["updatesPanel", "animationPanel"]) for""")
 
 # Start set to the UV-21R, and remember a change separately from the AR-5RM page.
 swap('const RADIO_SAVED = "cps-radio";', 'const RADIO_SAVED = "cps-radio-uv21r";')
