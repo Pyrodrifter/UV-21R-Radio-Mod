@@ -27,7 +27,7 @@ If yours says anything else, **don't flash it**. The "UV-21R V2" with an RDA1846
 
 ## What works
 
-Checked on the radio: FM, VHF and UHF receive, airband AM, FM broadcast, transmit on VHF and UHF, every key,
+Checked on the radio: FM, VHF and UHF receive, airband AM, FM broadcast, transmit with voice on VHF and UHF, every key,
 the light, the red and green LEDs, switching off, and saving settings and channels.
 
 | App | What it does |
@@ -89,7 +89,7 @@ python tools/bootloader_probe.py COM7
 **3. Flash the firmware:**
 
 ```
-python tools/flash_bf.py firmware/UV-21R_NRF_v1.0.1.BF COM7 48ca2a1c7e9ef856
+python tools/flash_bf.py firmware/UV-21R_NRF_v1.0.2.BF COM7 e91726c85b839ce5
 ```
 
 **4. Install the apps.** Wait for the home screen, then:
