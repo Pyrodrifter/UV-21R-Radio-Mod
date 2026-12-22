@@ -3,7 +3,7 @@
   build_cps.py PATH/TO/AR-5RM_CPS.html
 
 The page comes from https://github.com/Pyrodrifter/AR-5RM-Radio-Mod at SOURCE_COMMIT. This edition starts set to the
-UV-21R, carries the nine apps from apps/, and offers this project's firmware. Everything else is that page as it is.
+UV-21R, carries the nine apps from apps/ and the startup pictures from cps/pictures/, and offers this project's firmware. Everything else is that page as it is.
 """
 
 import base64
@@ -17,6 +17,7 @@ SOURCE_SHA256 = "6e7da741e12dd69593e070ccba6804025fcc736c9e5883621f6529f47e69a99
 VERSION, DATE = "v1.0.2", "2026-12-22"
 FIRMWARE_COMMIT = "4a40f0217adb1263dba4e9cfc1c70bddffa309a8"
 OLD_FIRMWARE = {"48ca2a1c7e9ef856cbda028bcc13ecb23a9e033138df227d0bbefac6e1ea91b2": "UV-21R Radio Mod v1.0.1, which transmits without voice"}
+PICTURES = {"sunset-tower": "Sunset tower", "carrier": "Carrier", "radar": "Radar", "night-pass": "Night pass", "beacon": "Beacon"}
 APPS = ["settings", "text", "chan mgr", "search qt scan", "radio watch", "satellite rx", "arcade", "puzzles", "fm"]
 
 root = Path(__file__).resolve().parent.parent
@@ -69,6 +70,35 @@ swap("const FIRMWARE_FILES = [\n", f"const FIRMWARE_FILES = [\n  {json.dumps(ent
 project = {"id": "uv21r", "name": "UV-21R Radio Mod", "by": "Pyrodrifter", "fits": "UV-21R with the NRF board", "url": "https://github.com/Pyrodrifter/UV-21R-Radio-Mod",
            "about": "The firmware and apps this edition of the CPS is for."}
 swap("const OTHER_FIRMWARE = [\n", f"const OTHER_FIRMWARE = [\n  {json.dumps(project)},\n")
+
+# Ready-made startup pictures. They go through the same code as a picture the user opens.
+gallery = "".join(f"""
+              <button type="button" data-picture="{name}"><img src="data:image/png;base64,{base64.b64encode((root / "cps" / "pictures" / f"{name}.png").read_bytes()).decode("ascii")}" width="64" height="80" alt=""><span>{title}</span></button>"""
+                  for name, title in PICTURES.items())
+swap("""<label class="filebtn">Choose picture<input id="startupFile" type="file" accept="image/*,.rgb565"></label></div>
+""", f"""<label class="filebtn">Choose picture<input id="startupFile" type="file" accept="image/*,.rgb565"></label></div>
+            <div data-has="allApps">
+              <p class="muted ready-title" id="readyTitle">Or use one made for the UV-21R</p>
+              <div id="readyPictures" class="ready-pictures" role="group" aria-labelledby="readyTitle">{gallery}
+              </div>
+            </div>
+""")
+swap(".artwork .muted { overflow-wrap: anywhere; }\n", """.artwork .muted { overflow-wrap: anywhere; }
+.artwork .ready-title { margin: 16px 0 8px; }
+.ready-pictures { display: grid; grid-template-columns: repeat(auto-fit, minmax(78px, 1fr)); gap: 8px; }
+.ready-pictures button { display: grid; justify-items: center; gap: 6px; height: auto; padding: 8px 2px; font-size: 12px; }
+.ready-pictures img { display: block; border-radius: 4px; }
+""")
+swap('onFile("appearanceBackup", appearanceStatus,', """for (const button of $("readyPictures").querySelectorAll("button")) button.addEventListener("click", async () => {
+  if (busy) return;
+  try {
+    const blob = new Blob([fromBase64(button.querySelector("img").src.split(",")[1])], { type: "image/png" }), name = button.textContent.trim();
+    pendingArt.startup = { name, bytes: await loadArtwork(new File([blob], button.dataset.picture + ".png", { type: "image/png" }), "fit") };
+    appearanceStatus(`${name} is ready. ${appearance ? "Write and verify puts it on the radio." : "Read appearance, then write it."}`);
+  } catch (error) { appearanceStatus(describeError(error), "err"); }
+  renderAppearance();
+});
+onFile("appearanceBackup", appearanceStatus,""")
 
 # Start set to the UV-21R, and remember a change separately from the AR-5RM page.
 swap('const RADIO_SAVED = "cps-radio";', 'const RADIO_SAVED = "cps-radio-uv21r";')

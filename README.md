@@ -88,9 +88,10 @@ If yours says anything else, **don't flash it**. The "UV-21R V2" with an RDA1846
 | Status | What |
 |---|---|
 | **Checked on the radio** | FM, VHF and UHF receive, airband AM, FM broadcast, transmit with voice on VHF and UHF, every key, the light, the red and green LEDs, switching off, and saving settings and channels |
+| **Checked on the radio** | The CPS: reading and writing channels, settings, themes, the startup picture and an app, each read back and compared |
 | **Not measured** | **Transmit power.** Low, Mid and High use the radio's own factory calibration and Baofeng's drive settings, but nobody has put a power meter on it. Only Low has been listened to |
 | **Not tested** | **The low-battery limit.** Below about 6.0 V the radio shows `TX PROHIBITED` instead of transmitting, by the same rule as Baofeng's UV-K6 firmware. It hasn't been tried with a flat battery |
-| **Not tested** | TEXT, RADIO WATCH and SATELLITE RX on the air, and the CPS on a real UV-21R |
+| **Not tested** | TEXT, RADIO WATCH and SATELLITE RX on the air, and flashing firmware from the CPS |
 
 ## Keys
 
@@ -167,10 +168,16 @@ that edits channels, radio settings, side keys, the startup picture and tone, an
 3. Make your changes and write them. It saves a backup of the radio first.
 
 > [!NOTE]
-> **It hasn't been tried on a real UV-21R yet**, only against a simulated radio. Make a backup first with
-> `python tools/backup_radio.py COM7 backup/radio`, and flash firmware with the [install steps](#install).
+> Reading and writing have been tested on a real UV-21R. Flashing firmware from it hasn't, so use the [install steps](#install) for that.
 
 You can also edit channels on the radio itself with CHAN MGR.
+
+### Startup pictures
+
+Five pictures made for the UV-21R's screen are built in. Open **Appearance**, choose **Read appearance**, pick one
+and choose **Write and verify**. You can also use a picture of your own.
+
+![Startup pictures: Sunset tower, Carrier, Radar, Night pass and Beacon](docs/screenshots/pictures.png)
 
 ### Lists and passes
 

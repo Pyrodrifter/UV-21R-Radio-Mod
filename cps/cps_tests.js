@@ -44,3 +44,15 @@ test("the AR-5RM keeps its own apps", () => run(`
   radioChoice = "ar5rm"; assert.ok(appCatalog().some(a => a.name === "SPECTRUM"));
   radioChoice = "uv21r"; assert.throws(() => addAppFile(bundledApps()[0].bytes, "x.app"), /made for the AR-5RM/);
 `));
+test("offers the startup pictures in cps/pictures, for this radio only", () => {
+  const gallery = page.match(/<div data-has="allApps">\s*<p[^>]*id="readyTitle"[\s\S]*?<div id="readyPictures"[\s\S]*?<\/div>/)[0];
+  const offered = [...gallery.matchAll(/data-picture="([^"]+)"><img src="data:image\/png;base64,([^"]+)"/g)];
+  const files = fs.readdirSync(path.join(root, "cps", "pictures")).sort();
+  assert.deepEqual(offered.map(m => m[1] + ".png").sort(), files);
+  for (const [, name, data] of offered) {
+    const png = Buffer.from(data, "base64");
+    assert.ok(png.equals(fs.readFileSync(path.join(root, "cps", "pictures", name + ".png"))), name);
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [128, 160], name);
+  }
+  return run(`radioChoice = "uv21r"; assert.ok(has("allApps")); assert.equal(artSize().width, 128); assert.equal(artSize().height, 160); radioChoice = "ar5rm"; assert.ok(!has("allApps"));`);
+});
