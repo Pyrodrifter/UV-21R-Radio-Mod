@@ -6,7 +6,8 @@
 Have the radio on at its normal screen, not in flash mode. Every app slot is read and saved to
 BACKUP_DIR first. An app that is already on the radio is replaced where it is and keeps its saved data
 (messages, scores, pass plans). A new one goes into the next slot that holds no app. Nothing is written
-if they don't all fit. Each slot is read back and compared. Channels and settings aren't touched.
+if they don't all fit. SETTINGS is permanent: it is never removed, and a radio without it has to get it too.
+Each slot is read back and compared. Channels and settings aren't touched.
 """
 import glob
 import os
@@ -84,6 +85,8 @@ def main():
     if len(fresh) > len(free):
         raise SystemExit(f"no free slot for {', '.join(fresh[len(free):])}; nothing was written")
     plan.update(zip(free, fresh))
+    if "SETTINGS" not in names and "SETTINGS" not in new:
+        raise SystemExit("SETTINGS is permanent and this radio doesn't have it. Add settings.app; nothing was written")
 
     for slot, name in sorted(plan.items()):
         old, data, keep = slots[slot], new[name], KEEP.get(name, 0)
