@@ -1,0 +1,42 @@
+[workspace]
+members = ["abi"]
+
+[package]
+name = "bf5rh-fw"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "bf5rh-fw"
+test = false
+bench = false
+
+[features]
+default = []
+ar5rm-nrf = []
+ar5rm-nrf-bench-full-power = ["ar5rm-nrf"]
+# UV-21R (NRF): the AR-5RM board with the same 128x160 panel mounted
+# portrait, on a board wired like the UV-K6. See docs/HARDWARE.md.
+uv21r-nrf = ["ar5rm-nrf"]
+
+[dependencies]
+cortex-m = "0.7"
+cortex-m-rt = { version = "0.7", features = ["device"] }
+panic-halt = "0.2"
+at32f421-pac = { path = "at32f421-pac", features = ["rt"] }
+embedded-graphics = "0.8"
+bf5rh-abi = { path = "abi" }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+debug = true
+panic = "abort"
+
+[profile.dev]
+opt-level = "z"
+panic = "abort"
+lto = true
+codegen-units = 1
+overflow-checks = false

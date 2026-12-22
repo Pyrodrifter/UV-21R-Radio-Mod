@@ -1,0 +1,140 @@
+use crate::ui::fonts::FONT_9X18;
+use super::theme;
+use super::list::{draw_list, title_bar, Cache, ListSource};
+use super::standby::{panel, text};
+use super::{TextBuf, SCREEN_H};
+use crate::app::{self, modes_table};
+use core::fmt::Write as _;
+use embedded_graphics::mono_font::MonoTextStyle;
+use embedded_graphics::pixelcolor::Rgb565;
+use embedded_graphics::prelude::*;
+use embedded_graphics::text::Text;
+
+
+struct ModeSource<'a, 'b> {
+    current: usize,
+    app: &'a mut app::App<'b>,
+}
+
+impl<'a, 'b> ListSource for ModeSource<'a, 'b> {
+    fn row_count(&mut self) -> usize {
+        modes_table().len()
+    }
+
+    fn read_flash(&mut self, addr: u32, buf: &mut [u8]) {
+        self.app.storage_mut().read_raw(addr, buf);
+    }
+
+    fn label(&mut self, index: usize, w: &mut dyn core::fmt::Write) {
+        let _ = w.write_str(modes_table()[index].name);
+    }
+
+    fn value(&mut self, index: usize, w: &mut dyn core::fmt::Write) -> bool {
+        if index == self.current {
+            let _ = w.write_str("*");
+            true
+        } else {
+            false
+        }
+    }
+}
+
+pub fn draw_menu<D>(lcd: &mut D, app: &mut app::App, cache: &mut Cache)
+where
+    D: DrawTarget<Color = Rgb565>,
+{
+    let index = app.mode_menu_index();
+    let mut source = ModeSource {
+        current: app.chan_mode_index(),
+        app,
+    };
+    draw_list(lcd, "MODE", &mut source, index, false, cache);
+}
+
+#[derive(Clone, Copy, PartialEq)]
+struct RangeSnapshot {
+    stage: u8,
+    err: bool,
+    lo: u32,
+    hi: u32,
+    step: u32,
+    typed: TextBuf<8>,
+    typed_len: usize,
+}
+
+pub struct RangeCache {
+    snap: Option<RangeSnapshot>,
+}
+
+impl RangeCache {
+    pub fn new() -> Self {
+        RangeCache { snap: None }
+    }
+}
+
+/// One end of the range, on a bracketed card while it is the one being typed.
+fn field<D>(lcd: &mut D, label: &str, value: &str, y: i32, active: bool)
+where
+    D: DrawTarget<Color = Rgb565>,
+{
+    let t = theme::t();
+    let color = if active { t.accent } else { t.text };
+    if active {
+        panel(lcd, y, 26, 5, color);
+    }
+    text(lcd, label, 11, y + 8, color);
+    Text::new(value, Point::new(56, y + 17), MonoTextStyle::new(&FONT_9X18, color))
+        .draw(lcd)
+        .ok();
+}
+
+pub fn draw_range<D>(lcd: &mut D, app: &mut app::App, cache: &mut RangeCache)
+where
+    D: DrawTarget<Color = Rgb565>,
+{
+    let mut typed: TextBuf<8> = TextBuf::new();
+    if app.range_input_len() > 0 {
+        app.range_input_write(&mut typed);
+    }
+    let (lo, hi) = app.range_hz();
+    let snap = RangeSnapshot {
+        stage: app.range_stage(),
+        err: app.range_err(),
+        lo,
+        hi,
+        step: app.range_step_deci_hz(),
+        typed,
+        typed_len: app.range_input_len(),
+    };
+    if cache.snap == Some(snap) {
+        return;
+    }
+    cache.snap = Some(snap);
+
+    super::clear_strip(lcd, 0, SCREEN_H);
+    let t = theme::t();
+    title_bar(lcd, "CUSTOM RANGE", "MHZ");
+
+    for (stage, label, hz, y) in [(0u8, "START", lo, 22), (1u8, "STOP", hi, 50)] {
+        let mut value: TextBuf<8> = TextBuf::new();
+        if snap.stage == stage && snap.typed_len > 0 {
+            value.write_str(typed.as_str()).ok();
+        } else {
+            super::freq_text(&mut value, hz, 3);
+        }
+        field(lcd, label, value.as_str(), y, snap.stage == stage);
+    }
+
+    let mut step: TextBuf<24> = TextBuf::new();
+    step.write_str("STEP ").ok();
+    super::num(&mut step, snap.step as u32 / 100, 1);
+    step.write_str(".").ok();
+    super::num(&mut step, snap.step as u32 % 100, 2);
+    step.write_str(if cfg!(feature = "uv21r-nrf") { " UP/DN" } else { " KHZ  UP/DN" }).ok();
+    text(lcd, step.as_str(), 11, 82, t.text);
+
+    if snap.err {
+        text(lcd, if cfg!(feature = "uv21r-nrf") { "BAD RANGE" } else { "BAD RANGE, TRY AGAIN" }, 11, 97, t.alert);
+    }
+    text(lcd, if cfg!(feature = "uv21r-nrf") { "MENU NEXT EXIT BACK" } else { "MENU NEXT  EXIT BACK" }, if cfg!(feature = "uv21r-nrf") { 8 } else { 11 }, SCREEN_H - 14, t.dim);
+}
