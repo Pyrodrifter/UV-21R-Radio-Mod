@@ -89,7 +89,7 @@ python tools/bootloader_probe.py COM7
 **3. Flash the firmware:**
 
 ```
-python tools/flash_bf.py firmware/UV-21R_NRF_v1.0.0.BF COM7 b7af847a13341f61
+python tools/flash_bf.py firmware/UV-21R_NRF_v1.0.1.BF COM7 48ca2a1c7e9ef856
 ```
 
 **4. Install the apps.** Wait for the home screen, then:
