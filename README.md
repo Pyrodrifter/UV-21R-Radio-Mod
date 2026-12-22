@@ -1,23 +1,37 @@
+<div align="center">
+
 # UV-21R Radio Mod
 
-Custom firmware and apps for the **Baofeng UV-21R** (NRF board), made for its upright 128x160 screen and all
-its keys, including the centre OK key and the third side key.
+**Custom firmware, nine apps and a PC editor for the Baofeng UV-21R (NRF board)**
 
-![Home screens, modes, scan, SETTINGS, TEXT, CHAN MGR, SEARCH/QT SCAN, FM, RADIO WATCH, ARCADE and PUZZLES](docs/screenshots/screens.png)
+[![Latest release](https://img.shields.io/github/v/release/Pyrodrifter/UV-21R-Radio-Mod?label=release&color=ffb020)](https://github.com/Pyrodrifter/UV-21R-Radio-Mod/releases/latest)
+[![Board: BF_UV21_HD_V1.1](https://img.shields.io/badge/board-BF__UV21__HD__V1.1-4a5058)](#check-your-radio-first)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-4a5058)](LICENSE)
 
-It is ported from the [AR-5RM Radio Mod](https://github.com/Pyrodrifter/AR-5RM-Radio-Mod), a fork of the
-[UV-5RM Radio Mod](https://github.com/jakegarrett13-afk/UV-5RM-Radio-Mod) by jakegarrett13-afk, which is built on
-[bf-5rh-firmware-open](https://github.com/sophiel-meow/bf-5rh-firmware-open).
+<img src="docs/screenshots/hero.png" alt="Five radio screens: dual watch, a single channel receiving, FM radio, Blocks and 2048">
 
-> **There is no way back to the factory firmware.** No copy of it has been published. The radio's bootloader is
-> not touched, so a bad flash can be followed by another one, but only with custom firmware. This has been
-> tested on **one radio**. Use it at your own risk.
+<br>
+
+[**Download**](https://github.com/Pyrodrifter/UV-21R-Radio-Mod/releases/latest) · [Check your radio](#check-your-radio-first) · [Apps](#apps) · [Keys](#keys) · [Install](#install) · [CPS](#the-cps) · [Transmit limits](#transmit-limits) · [Build](#building-from-source)
+
+</div>
+
+- **Made for this radio:** every screen is laid out for the upright 128x160 display, and all its keys work,
+  including the centre OK key and the third side key.
+- **Names you can read:** the channel name is the biggest thing on the home screen.
+- **Nine apps** in slots you can fill as you like, from channel editing to Snake.
+- **Edit it on your PC:** one offline page handles channels, settings, themes and the startup picture.
+
+> [!WARNING]
+> **There is no way back to the factory firmware.** No copy of it has been published. The radio's bootloader is not
+> touched, so a bad flash can be followed by another one, but only with custom firmware. This has been tested on
+> **one radio**. Use it at your own risk.
 
 ## Check your radio first
 
 "UV-21R" is sold with different boards inside, and this fits only one of them.
 
-| | This firmware's board |
+| What to check | This firmware's board |
 |---|---|
 | Version shown by the factory firmware | `UV21NRF` (tested on `v0.07`) |
 | Main board marking | `BF_UV21_HD_V1.1` |
@@ -25,34 +39,58 @@ It is ported from the [AR-5RM Radio Mod](https://github.com/Pyrodrifter/AR-5RM-R
 
 If yours says anything else, **don't flash it**. The "UV-21R V2" with an RDA1846 chip is a different radio.
 
-## What works
+## On the radio
 
-Checked on the radio: FM, VHF and UHF receive, airband AM, FM broadcast, transmit with voice on VHF and UHF, every key,
-the light, the red and green LEDs, switching off, and saving settings and channels.
+<div align="center">
+<img src="docs/screenshots/home.png" width="800" alt="Transmitting, the mode menu, scanning, and typing a frequency">
+<br><sub>Transmitting, the mode menu, scanning, and typing a frequency</sub>
+</div>
 
-| App | What it does |
+### Themes
+
+<div align="center">
+<img src="docs/screenshots/themes.png" width="800" alt="The dual watch home screen in the Night Ops, Recon, Naval and Light themes">
+<br><sub>Night Ops, Recon, Naval and Light</sub>
+</div>
+
+## Apps
+
+<table>
+<tr>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/apps/settings.png" width="150" alt="The SETTINGS app"><br><b>SETTINGS</b><br>Radio, audio, display, key and system menus</td>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/apps/chan-mgr.png" width="150" alt="The CHAN MGR app"><br><b>CHAN MGR</b><br>Edit, move and sort channels on the radio</td>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/apps/search-qt-scan.png" width="150" alt="The SEARCH/QT SCAN app"><br><b>SEARCH/QT SCAN</b><br>Find a nearby signal's frequency, or a channel's tone</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/apps/fm.png" width="150" alt="The FM app"><br><b>FM</b><br>Broadcast FM with presets and auto-scan</td>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/apps/text.png" width="150" alt="The TEXT app"><br><b>TEXT</b><br>Messages of up to 50 characters between radios, with delivery check</td>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/apps/radio-watch.png" width="150" alt="The RADIO WATCH app"><br><b>RADIO WATCH</b><br>Scan named lists of channels (<a href="#lists-and-passes">needs lists</a>)</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/apps/satellite-rx.png" width="150" alt="The SATELLITE RX app"><br><b>SATELLITE RX</b><br>Follow an FM satellite downlink, with Doppler correction (<a href="#lists-and-passes">needs passes</a>)</td>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/apps/arcade.png" width="150" alt="The ARCADE app"><br><b>ARCADE</b><br>Snake II, Space Impact and Rapid Roll</td>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/apps/puzzles.png" width="150" alt="The PUZZLES app"><br><b>PUZZLES</b><br>Blocks, Minesweeper and 2048</td>
+</tr>
+</table>
+
+<div align="center">
+<br>
+<img src="docs/screenshots/games.png" width="800" alt="Snake II, Space Impact, Rapid Roll, Blocks, Minesweeper and 2048 being played">
+<br><sub>Snake II, Space Impact, Rapid Roll, Blocks, Minesweeper and 2048</sub>
+</div>
+
+> [!CAUTION]
+> **Never install apps made for the UV-5RM or AR-5RM.** They are laid out for another screen, and some drive the RF
+> chip on pins that are keypad lines here.
+
+## What has been tested
+
+| Status | What |
 |---|---|
-| **SETTINGS** | Radio, audio, display, key and system menus |
-| **TEXT** | Messages of up to 50 characters between radios, with delivery check |
-| **CHAN MGR** | Edit, move and sort channels on the radio |
-| **SEARCH/QT SCAN** | Find a nearby signal's frequency, or a channel's tone |
-| **RADIO WATCH** | Scan named lists of channels ([needs lists](#lists-and-passes)) |
-| **SATELLITE RX** | Follow an FM satellite downlink, with Doppler correction ([needs passes](#lists-and-passes)) |
-| **ARCADE** | Snake II, Space Impact and Rapid Roll |
-| **PUZZLES** | Blocks, Minesweeper and 2048 |
-| **FM** | Broadcast FM with presets and auto-scan |
-
-**Not measured or not tested yet:**
-
-- **Transmit power.** Low, Mid and High use the radio's own factory calibration and Baofeng's drive settings,
-  but nobody has put a power meter on it. Only Low has been listened to.
-- **The low-battery limit.** Below about 6.0 V the radio shows `TX PROHIBITED` instead of transmitting, by the
-  same rule as Baofeng's UV-K6 firmware. It hasn't been tried with a flat battery.
-- **TEXT, RADIO WATCH and SATELLITE RX on the air.**
-
-The four color themes:
-
-![The home screen in four themes](docs/screenshots/themes.png)
+| **Checked on the radio** | FM, VHF and UHF receive, airband AM, FM broadcast, transmit with voice on VHF and UHF, every key, the light, the red and green LEDs, switching off, and saving settings and channels |
+| **Not measured** | **Transmit power.** Low, Mid and High use the radio's own factory calibration and Baofeng's drive settings, but nobody has put a power meter on it. Only Low has been listened to |
+| **Not tested** | **The low-battery limit.** Below about 6.0 V the radio shows `TX PROHIBITED` instead of transmitting, by the same rule as Baofeng's UV-K6 firmware. It hasn't been tried with a flat battery |
+| **Not tested** | TEXT, RADIO WATCH and SATELLITE RX on the air, and the CPS on a real UV-21R |
 
 ## Keys
 
@@ -65,34 +103,46 @@ The four color themes:
 | **Middle side key** | Mode menu (BAND) |
 | **Bottom side key** | A/B. **Hold** for VFO/MR, also inside apps |
 
-Hold PTT for a moment. A press shorter than 0.04 s is ignored, because the PTT line is shared with the cable
-and the headset jack.
+> [!TIP]
+> Hold PTT for a moment. A press shorter than 0.04 s is ignored, because the PTT line is shared with the cable and the
+> headset jack.
 
 ## Install
 
-You need a Baofeng programming cable, [Python](https://www.python.org/downloads/), and pyserial
-(`python -m pip install pyserial`). Run everything from this folder, and change `COM7` to your port.
+You need:
 
-**1. Back up the radio** while it still runs the factory firmware. Turn it on normally. This only reads:
+- a Baofeng programming cable
+- [Python](https://www.python.org/downloads/) with pyserial: `python -m pip install pyserial`
+- this project: **Code** → **Download ZIP** above, then unpack it
+
+Run everything from the unpacked folder, and change `COM7` to your port.
+
+### 1. Back up the radio
+
+Do this while it still runs the factory firmware. Turn it on normally. This only reads:
 
 ```
 python tools/radio_read.py COM7 backup/factory_memory.img
 ```
 
-**2. Enter flash mode.** Take the battery out for 10 seconds and put it back. Hold **both side keys below PTT** and
+### 2. Enter flash mode
+
+Take the battery out for 10 seconds and put it back. Hold **both side keys below PTT** and
 turn the radio on. The screen stays dark and the light comes on. Check that it answers (this writes nothing):
 
 ```
 python tools/bootloader_probe.py COM7
 ```
 
-**3. Flash the firmware:**
+### 3. Flash the firmware
 
 ```
 python tools/flash_bf.py firmware/UV-21R_NRF_v1.0.2.BF COM7 e91726c85b839ce5
 ```
 
-**4. Install the apps.** Wait for the home screen, then:
+### 4. Install the apps
+
+Wait for the home screen, then:
 
 ```
 python tools/install_apps.py COM7 apps backup/slots
@@ -101,40 +151,37 @@ python tools/install_apps.py COM7 apps backup/slots
 To update later, repeat steps 2 to 4 with a new backup folder name in step 4. Your channels, settings, messages
 and scores stay.
 
-**5. Unplug the cable before you transmit**, and always have an antenna or a dummy load fitted.
+> [!IMPORTANT]
+> **Unplug the cable before you transmit**, and always have an antenna or a dummy load fitted.
 
 ## The CPS
 
-CHIRP no longer works with the radio after flashing. Use [UV-21R_CPS.html](UV-21R_CPS.html) instead: one file that
-edits channels, radio settings, side keys, the startup picture and tone, and themes, and installs the nine apps.
+CHIRP no longer works with the radio after flashing. **[UV-21R_CPS.html](UV-21R_CPS.html)** takes its place: one file
+that edits channels, radio settings, side keys, the startup picture and tone, and themes, and installs the nine apps.
 
 ![The CPS with the nine apps chosen](docs/screenshots/cps.png)
 
-1. Download it from the [latest release](https://github.com/Pyrodrifter/UV-21R-Radio-Mod/releases/latest) and open it
-   in Chrome or Edge. It works offline, and is set to **UV-21R NRF** when it opens.
+1. Download it from the [latest release](https://github.com/Pyrodrifter/UV-21R-Radio-Mod/releases/latest) and open it in Chrome or Edge. It works offline, and is
+   set to **UV-21R NRF** when it opens.
 2. Turn the radio on, plug in the cable, choose **Read radio** and pick the cable's port.
 3. Make your changes and write them. It saves a backup of the radio first.
 
-> **It hasn't been tried on a real UV-21R yet**, only against a simulated radio. Make a backup first:
-> `python tools/backup_radio.py COM7 backup/radio`. To flash firmware, use the steps above.
+> [!NOTE]
+> **It hasn't been tried on a real UV-21R yet**, only against a simulated radio. Make a backup first with
+> `python tools/backup_radio.py COM7 backup/radio`, and flash firmware with the [install steps](#install).
 
 You can also edit channels on the radio itself with CHAN MGR.
 
-It is the [AR-5RM Radio Mod CPS](https://github.com/Pyrodrifter/AR-5RM-Radio-Mod#the-cps) with this radio's apps and
-firmware in it. [cps/build_cps.py](cps/build_cps.py) makes it from that page.
-
 ### Lists and passes
 
-RADIO WATCH's lists and SATELLITE RX's passes come from the CPS, and it doesn't have those two pages for the
-UV-21R yet. Until it does, both apps open but have nothing to work with.
-
-**Never install apps made for the UV-5RM or AR-5RM.** They are laid out for another screen, and some drive the RF
-chip on pins that are keypad lines here.
+RADIO WATCH's lists and SATELLITE RX's passes come from the CPS, and it doesn't have those two pages for the UV-21R
+yet. Until it does, both apps open but have nothing to work with.
 
 ## Transmit limits
 
 - **Bands:** 136-174, 220-260 and 400-520 MHz. `SETTINGS` → `SYSTEM` → `FLOCK` can limit it further.
 - **`TXINH`** in SETTINGS blocks transmitting altogether.
+- **Phone tones when you press PTT?** Turn off `ANI-TX` in SETTINGS. It is off by default.
 
 You are responsible for what you transmit. Most of these frequencies need a licence.
 
@@ -154,8 +201,13 @@ path changes the order of their code.
 
 - [Screen emulator](tools/emulator/README.md): run the screens and apps on a PC.
 - [Hardware notes](docs/HARDWARE.md): the pin map and how it was found.
+- [CPS builder](cps/build_cps.py): makes `UV-21R_CPS.html` from the
+  [AR-5RM Radio Mod CPS](https://github.com/Pyrodrifter/AR-5RM-Radio-Mod#the-cps) page.
 
 ## Credits and license
+
+Ported from the [AR-5RM Radio Mod](https://github.com/Pyrodrifter/AR-5RM-Radio-Mod), a fork of the
+[UV-5RM Radio Mod](https://github.com/jakegarrett13-afk/UV-5RM-Radio-Mod) by jakegarrett13-afk.
 
 - **Firmware base:** [bf-5rh-firmware-open](https://github.com/sophiel-meow/bf-5rh-firmware-open) and
   [bf-k61-firmware-aura](https://github.com/sophiel-meow/bf-k61-firmware-aura) by sophiel-meow
