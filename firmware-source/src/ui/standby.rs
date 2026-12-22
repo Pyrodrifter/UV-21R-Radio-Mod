@@ -35,8 +35,8 @@ const BATTERY_X: i32 = RIGHT - 1 - icons::BATTERY_W;
 const GAP: i32 = 6;
 
 const CARD_Y: i32 = 16;
-/// Text top of the numbers under the single layout's meter.
-const SCALE_Y: i32 = CARD_Y + METER_DY + 10;
+/// Text top of the numbers under the single layout's meter; portrait has its reading there.
+const SCALE_Y: i32 = CARD_Y + METER_DY + if PORTRAIT { 8 } else { 10 };
 
 // What differs between the landscape screen (UV-5RM, AR-5RM) and the UV-21R's
 // portrait one. `..DY` counts from the top of a card.
@@ -62,6 +62,7 @@ mod geom {
     pub const NAME_SCALE: i32 = 3;
     pub const NAME_FITS: i32 = 8;
     pub const BAR_PITCH: i32 = 7;
+    pub const BAR_H: i32 = 7;
 }
 #[cfg(feature = "uv21r-nrf")]
 mod geom {
@@ -71,16 +72,15 @@ mod geom {
     pub const STBY_Y: i32 = 131;
     pub const STBY_H: i32 = 27;
     pub const DUAL_H: i32 = 70;
-    pub const DUAL_BOX: (i32, i32, i32) = (13, 27, 3);
-    pub const SINGLE_BOX: (i32, i32, i32) = (13, 35, 7);
-    pub const DETAIL_DY: i32 = 51;
-    pub const RULE_DY: i32 = 74;
-    pub const METER_DY: i32 = 78;
-    pub const DUAL_METER_DY: i32 = 43;
+    pub const DUAL_BOX: (i32, i32, i32) = (13, 34, 6);
+    pub const SINGLE_BOX: (i32, i32, i32) = (13, 54, 16);
+    pub const DETAIL_DY: i32 = 69;
+    pub const METER_DY: i32 = 93;
+    pub const DUAL_METER_DY: i32 = 48;
     pub const DOT: i32 = 3;
-    pub const NAME_SCALE: i32 = 2;
-    pub const NAME_FITS: i32 = 9;
     pub const BAR_PITCH: i32 = 8;
+    /// The meter is a thin line, so that the name is the largest thing on the screen.
+    pub const BAR_H: i32 = 4;
 }
 use geom::*;
 
@@ -276,12 +276,14 @@ where
     text(lcd, s, right - s.len() as i32 * SMALL_W, y, color);
 }
 
-/// Draws the channel name `NAME_SCALE` times taller, with a width that fits the readout.
+/// Draws the channel name `scale_y` times taller, with a width that fits the readout.
 struct Scaled<'a, D> {
     lcd: &'a mut D,
     x: i32,
     y: i32,
     scale_x: i32,
+    #[cfg(feature = "uv21r-nrf")]
+    scale_y: i32,
 }
 
 impl<D> OriginDimensions for Scaled<'_, D> {
@@ -301,8 +303,12 @@ where
     where
         I: IntoIterator<Item = Pixel<Rgb565>>,
     {
+        #[cfg(not(feature = "uv21r-nrf"))]
+        let scale_y = NAME_SCALE;
+        #[cfg(feature = "uv21r-nrf")]
+        let scale_y = self.scale_y;
         for Pixel(p, c) in pixels {
-            fill(self.lcd, self.x + p.x * self.scale_x, self.y + p.y * NAME_SCALE, self.scale_x, NAME_SCALE, c);
+            fill(self.lcd, self.x + p.x * self.scale_x, self.y + p.y * scale_y, self.scale_x, scale_y, c);
         }
         Ok(())
     }
@@ -416,6 +422,7 @@ where
             draw_standby_line(lcd, app, i);
         }
     }
+    #[cfg(not(feature = "uv21r-nrf"))]
     if !snap.dual_standby {
         fill(lcd, LEFT, CARD_Y + RULE_DY, SCREEN_W - 2 * LEFT, 1, t.line);
         if !snap.is_transmitting {
@@ -671,15 +678,54 @@ where
     } else if !is_master && app.dtmf_dial_active() {
         draw_dtmf(lcd, app, LEFT, y + 9);
     } else if name_big(app, i) {
-        // Letters as wide as they are tall while they fit between the margins.
         let name = app.side_name_str(i);
-        let count = name.len() as i32;
-        let scale_x = if count <= NAME_FITS { NAME_SCALE } else { NAME_SCALE - 1 };
-        let x = (SCREEN_W + 1 - count * SMALL_W * scale_x) / 2;
-        let mut big = Scaled { lcd, x, y, scale_x };
-        text(&mut big, name, 0, 0, name_color);
+        #[cfg(feature = "uv21r-nrf")]
+        big_name(lcd, name, y - pad + h / 2, snap.dual_standby, name_color);
+        #[cfg(not(feature = "uv21r-nrf"))]
+        {
+            // Letters as wide as they are tall while they fit between the margins.
+            let count = name.len() as i32;
+            let scale_x = if count <= NAME_FITS { NAME_SCALE } else { NAME_SCALE - 1 };
+            let x = (SCREEN_W + 1 - count * SMALL_W * scale_x) / 2;
+            let mut big = Scaled { lcd, x, y, scale_x };
+            text(&mut big, name, 0, 0, name_color);
+        }
     } else {
         big_freq(lcd, shown_freq(app, i), y, color, None);
+    }
+}
+
+/// The name as large as fits around `mid`: 21 pixels tall, up to six letters
+/// three times wider. A longer one goes on two lines, split at the space
+/// nearest its middle; with dual watch only past nine letters, and 14 tall.
+#[cfg(feature = "uv21r-nrf")]
+fn big_name<D>(lcd: &mut D, name: &str, mid: i32, dual: bool, color: Rgb565)
+where
+    D: DrawTarget<Color = Rgb565>,
+{
+    let len = name.len();
+    let mut lines = [name, ""];
+    if len > if dual { 9 } else { 6 } {
+        // From the middle outwards.
+        for d in 0..len {
+            let at = if d & 1 == 0 { (len + d) / 2 } else { (len - d) / 2 };
+            if let (Some(a), Some(b)) = (name.get(..at), name.get(at + 1..)) {
+                if name.as_bytes()[at] == b' ' {
+                    lines = [a, b];
+                    break;
+                }
+            }
+        }
+    }
+    let two = !lines[1].is_empty();
+    let scale_y = if dual && two { 2 } else { 3 };
+    let scale_x = (18 / lines[0].len().max(lines[1].len()).max(1) as i32).clamp(1, scale_y);
+    // Letters fill rows 1 to 7 of the font's ten.
+    let mut y = mid - 9 * scale_y / 2 - if two { 9 * scale_y / 2 } else { 0 };
+    for line in lines {
+        let x = (SCREEN_W + scale_x - line.len() as i32 * SMALL_W * scale_x) / 2;
+        text(&mut Scaled { lcd: &mut *lcd, x, y, scale_x, scale_y }, line, 0, 0, color);
+        y += 9 * scale_y;
     }
 }
 
@@ -1012,10 +1058,10 @@ where
         line.write_str(if state.tx { "MIC" } else { "S--" }).ok();
     }
     if PORTRAIT {
-        // Side by side under the scale.
-        fill(lcd, LEFT, SCALE_Y + 12, RIGHT - LEFT, 10, t.card);
-        text(lcd, line.as_str(), LEFT, SCALE_Y + 12, if state.live { t.text } else { t.dim });
-        text_right(lcd, below.as_str(), RIGHT, SCALE_Y + 12, t.dim);
+        // Side by side under the meter.
+        fill(lcd, LEFT, SCALE_Y, RIGHT - LEFT, 10, t.card);
+        text(lcd, line.as_str(), LEFT, SCALE_Y, if state.live { t.text } else { t.dim });
+        text_right(lcd, below.as_str(), RIGHT, SCALE_Y, t.dim);
         return;
     }
     for (line, y, color) in [
@@ -1027,7 +1073,7 @@ where
     }
 }
 
-/// Bars as tall as the text beside them, with a wider gap at S9: colours for
+/// Bars as tall as the text beside them (thin in portrait), with a wider gap at S9: colours for
 /// S1-S7, S8-S9 and past S9.
 #[inline(never)]
 fn bar<D>(lcd: &mut D, y: i32, level: u8, colors: [Rgb565; 3])
@@ -1044,7 +1090,7 @@ where
         } else {
             colors[usize::from(segment >= S9_SEGMENTS - 2) + usize::from(segment >= S9_SEGMENTS)]
         };
-        fill(lcd, x, y, BAR_PITCH - 2, 7, color);
+        fill(lcd, x, y, BAR_PITCH - 2, BAR_H, color);
         x += BAR_PITCH;
     }
 }

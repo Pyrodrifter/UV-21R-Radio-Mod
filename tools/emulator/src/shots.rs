@@ -32,6 +32,14 @@ fn long_name(app: &mut App, i: usize) {
     s.sub_tx = s.sub_rx;
 }
 
+/// A channel name of a length the readout treats differently.
+fn named(app: &mut App, name: &[u8; 12]) {
+    long_name(app, app.master);
+    app.sides[app.master].name = *name;
+    // Each its own channel: the readout is redrawn when the number changes.
+    app.sides[app.master].channel = name[5] as u16 + name[8] as u16;
+}
+
 fn vfo(app: &mut App, hz: u32) {
     let s = &mut app.sides[app.master];
     s.channel_mode = false;
@@ -46,6 +54,10 @@ fn channel(app: &mut App, num: u16) {
 
 const STATES: &[State] = &[
     ("name", |a, _| channel(a, 0)),
+    ("name_6", |a, _| named(a, b"GMRS 1\0\0\0\0\0\0")),
+    ("name_8", |a, _| named(a, b"MOUNTAIN\0\0\0\0")),
+    ("name_12", |a, _| named(a, b"GMRS 550/15R")),
+    ("name_12_word", |a, _| named(a, b"HILLTOPRADIO")),
     ("rx", |a, r| {
         channel(a, 1);
         r.signal = true;
