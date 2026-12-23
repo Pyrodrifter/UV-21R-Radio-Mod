@@ -417,12 +417,8 @@ impl<'a> Radio<'a> {
         freq_hz: u32,
         power: Power,
     ) -> bool {
-        // Match the bands reported by the stock AR-5RM CPS handshake.
         #[cfg(feature = "ar5rm-nrf")]
-        if !matches!(
-            freq_hz,
-            136_000_000..=174_000_000 | 220_000_000..=260_000_000 | 400_000_000..=520_000_000
-        ) {
+        if !crate::device::tx_bands::may_transmit(freq_hz) {
             return false;
         }
         if let Some(target) = storage.read_pa_calibration(freq_hz, power) {

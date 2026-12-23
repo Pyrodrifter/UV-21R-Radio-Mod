@@ -109,10 +109,11 @@ test("themes can be picked and edited before the radio is read", () => {
     chooseTheme(1, ""); assert.ok(!havePicks());
   `);
 });
-test("the band lock can be set, and unlocked is every band the radio is calibrated for", () => run(`
+test("the band lock can be set, and unlocked is every calibrated band but airband", () => run(`
   radioChoice = "uv21r";
   const on = freq => txAllowed({ freq, duplex: "", offset: "0" });
-  assert.ok(["136.000", "156.800", "225.500", "446.100", "519.900"].every(on)); assert.ok(!on("121.500"));
+  assert.ok(["137.000", "156.800", "223.500", "446.100", "519.900"].every(on));
+  assert.ok(!["121.500", "136.000", "136.975", "225.000", "243.000"].some(on));
   settingEdits.bandlock = 5; assert.ok(on("446.100") && !on("146.520"));
   assert.equal(applySettingEdits(new Uint8Array(168), { bandlock: 9 })[29], 9);
 `));

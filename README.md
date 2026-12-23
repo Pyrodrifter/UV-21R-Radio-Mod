@@ -89,6 +89,7 @@ If yours says anything else, **don't flash it**. The "UV-21R V2" with an RDA1846
 |---|---|
 | **Checked on the radio** | FM, VHF and UHF receive, airband AM, FM broadcast, transmit with voice on VHF and UHF, every key, the light, the red and green LEDs, switching off, and saving settings and channels |
 | **Checked on the radio** | The CPS: reading and writing channels, settings, themes, the startup picture, a startup animation and an app, each read back and compared, and flashing the firmware |
+| **On the PC only** | The airband block: the check in the finished firmware, run on 480,000 frequencies from 0 to 1,200 MHz. The firmware with it starts on a real UV-21R, but nobody has pressed PTT on airband to see it refuse |
 | **Not measured** | **Transmit power.** Low, Mid and High use the radio's own factory calibration and Baofeng's drive settings, but nobody has put a power meter on it. Only Low has been listened to |
 | **Not tested** | **The low-battery limit.** Below about 6.0 V the radio shows `TX PROHIBITED` instead of transmitting, by the same rule as Baofeng's UV-K6 firmware. It hasn't been tried with a flat battery |
 | **Not tested** | TEXT, RADIO WATCH and SATELLITE RX on the air |
@@ -205,7 +206,23 @@ yet. Until it does, both apps open but have nothing to work with.
 
 ## Transmit limits
 
-- **Bands:** 136-174, 220-260 and 400-520 MHz. `SETTINGS` → `SYSTEM` → `FLOCK`, or **Transmit bands** in the CPS, can limit it further. It starts unlocked.
+| Band | Transmit |
+|---|---|
+| 137-174 MHz | Yes |
+| 220-225 MHz | Yes |
+| 400-520 MHz | Yes |
+| **Airband**, civil (108-137 MHz) and military (225-400 MHz) | **Never.** Receive only |
+| Anything else | No |
+
+Every way to transmit goes through the same check: PTT, VOX, the TX tone key and the apps. No setting
+turns it off.
+
+> [!WARNING]
+> **The released firmware, up to and including v1.0.2, can transmit on part of the airband:** 136-137 MHz (civil) and 225-260 MHz (military), once
+> `TXINH` is off. The source here blocks both, but there is no release with the fix yet. Until then, set
+> `FLOCK` to anything but `UNLOCK`, which closes the gap, or build from source.
+
+- **Band lock:** `SETTINGS` → `SYSTEM` → `FLOCK`, or **Transmit bands** in the CPS, can only limit it further. It starts unlocked.
 - **`TXINH`** in SETTINGS blocks transmitting altogether. Firmware up to and including v1.0.2 sets `TXINH` to `ON` at every start. Newer builds from this source keep the setting you left.
 - **Phone tones when you press PTT?** Turn off `ANI-TX` in SETTINGS. It is off by default.
 
@@ -219,8 +236,8 @@ Needs [Rust](https://rustup.rs) 1.99.1 with the `thumbv7em-none-eabi` target:
 sh tools/build.sh C:/t/uv21 C:/t/uv21/out PATH_TO_FACTORY_IMAGES
 ```
 
-`firmware-source` is the AR-5RM firmware with a `uv21r-nrf` feature. Its AR-5RM and UV-5RM builds are still byte for
-byte the same as before the port. The last argument is a folder of Baofeng `.BF` files, such as the ones in
+`firmware-source` is the AR-5RM firmware with a `uv21r-nrf` feature. The port itself left its AR-5RM
+and UV-5RM builds byte for byte the same. The last argument is a folder of Baofeng `.BF` files, such as the ones in
 [Baofeng-UV-5RM-5RH-RE](https://github.com/amoxu/Baofeng-UV-5RM-5RH-RE/tree/main/factory_firmware), which the packer
 checks itself against. The firmware builds to the same bytes from any folder. Some apps don't, because the folder's
 path changes the order of their code.

@@ -5,8 +5,8 @@ The AR-5RM Radio Mod CPS has the same changes. They are here until SOURCE_COMMIT
 EDITS = [
     ("// Transmit plan built into the firmware. Outside it the radio shows TX PROHIBITED.\n", "// The transmit plan of firmwares whose band lock this CPS doesn't set. Outside it the radio shows TX PROHIBITED.\n"),
     ("[151.82e6, 151.94e6], [154.57e6, 154.6e6]];\n", """[151.82e6, 151.94e6], [154.57e6, 154.6e6]];
-// The AR-5RM and UV-21R transmit wherever the factory calibrated their power, unless the band lock narrows it: BandLock in radio.rs.
-const TX_BANDS = [[136e6, 174e6], [220e6, 260e6], [400e6, 520e6]], UNLOCKED = 9;
+// The AR-5RM and UV-21R transmit wherever the factory calibrated their power, except on airband (tx_bands.rs), unless the band lock narrows it (BandLock in radio.rs).
+const TX_BANDS = [[137e6, 174e6], [220e6, 224.999999e6], [400e6, 520e6]], UNLOCKED = 9;
 const BAND_LOCKS = [
   ["CE amateur", [[144e6, 146e6], [430e6, 440e6]]],
   ["FCC amateur, FRS, GMRS and MURS", TX_PLAN],
@@ -27,7 +27,7 @@ const BAND_LOCKS = [
 const txAllowed = c => { const hz = txHz(c); return hz === null || txPlan().some("""),
     ("""t.title = "Outside the radio's transmit plan";""", """t.title = "Outside the bands this radio can transmit on";"""),
     ("""about: "The radio only receives, on every channel." },\n""", """about: "The radio only receives, on every channel." },
-  { key: "bandlock", at: 29, group: 1, min: 0, max: 9, options: BAND_LOCKS.map(([name]) => name), label: "Transmit bands", about: "Unlocked is 136-174, 220-260 and 400-520 MHz, all the radio can do. The others limit it to one plan." },\n"""),
+  { key: "bandlock", at: 29, group: 1, min: 0, max: 9, options: BAND_LOCKS.map(([name]) => name), label: "Transmit bands", about: "Unlocked is 137-174, 220-225 and 400-520 MHz. Airband is always blocked. The others limit it to one plan." },\n"""),
     ("Battery calibration, the band lock and the device ID can only", "Battery calibration and the device ID can only"),
     ("  else settingEdits[key] = value;\n  renderSettings();\n", "  else settingEdits[key] = value;\n  if (key === \"bandlock\") render();\n  renderSettings();\n"),
     ("  settingsRecord = record.slice();\n", "  const plan = txPlan();\n  settingsRecord = record.slice();\n"),
