@@ -89,7 +89,7 @@ If yours says anything else, **don't flash it**. The "UV-21R V2" with an RDA1846
 |---|---|
 | **Checked on the radio** | FM, VHF and UHF receive, airband AM, FM broadcast, transmit with voice on VHF and UHF, every key, the light, the red and green LEDs, switching off, and saving settings and channels |
 | **Checked on the radio** | The CPS: reading and writing channels, settings, themes, the startup picture, a startup animation and an app, each read back and compared, and flashing the firmware |
-| **On the PC only** | The airband block: the check in the finished firmware, run on 480,000 frequencies from 0 to 1,200 MHz. The firmware with it starts on a real UV-21R, but nobody has pressed PTT on airband to see it refuse |
+| **With PTT, into a dummy load** | The airband block, in v1.0.3: the radio refuses to transmit on 136-137 and 225-260 MHz, and an SDR saw nothing there. The check in the finished firmware was also run on 480,000 frequencies from 0 to 1,200 MHz |
 | **Not measured** | **Transmit power.** Low, Mid and High use the radio's own factory calibration and Baofeng's drive settings, but nobody has put a power meter on it. Only Low has been listened to |
 | **Not tested** | **The low-battery limit.** Below about 6.0 V the radio shows `TX PROHIBITED` instead of transmitting, by the same rule as Baofeng's UV-K6 firmware. It hasn't been tried with a flat battery |
 | **Not tested** | TEXT, RADIO WATCH and SATELLITE RX on the air |
@@ -139,7 +139,7 @@ python tools/bootloader_probe.py COM7
 ### 3. Flash the firmware
 
 ```
-python tools/flash_bf.py firmware/UV-21R_NRF_v1.0.2.BF COM7 e91726c85b839ce5
+python tools/flash_bf.py firmware/UV-21R_NRF_v1.0.3.BF COM7 0fda0d6da593f7ae
 ```
 
 ### 4. Install the apps
@@ -218,12 +218,12 @@ Every way to transmit goes through the same check: PTT, VOX, the TX tone key and
 turns it off.
 
 > [!WARNING]
-> **The released firmware, up to and including v1.0.2, can transmit on part of the airband:** 136-137 MHz (civil) and 225-260 MHz (military), once
-> `TXINH` is off. The source here blocks both, but there is no release with the fix yet. Until then, set
-> `FLOCK` to anything but `UNLOCK`, which closes the gap, or build from source.
+> **Update if you have v1.0.2 or earlier.** Those can transmit on part of the airband once `TXINH` is off:
+> 136-137 MHz (civil) and 225-260 MHz (military). v1.0.3 blocks both. Until you update, setting `FLOCK` to
+> anything but `UNLOCK` closes the gap.
 
 - **Band lock:** `SETTINGS` → `SYSTEM` → `FLOCK`, or **Transmit bands** in the CPS, can only limit it further. It starts unlocked.
-- **`TXINH`** in SETTINGS blocks transmitting altogether. Firmware up to and including v1.0.2 sets `TXINH` to `ON` at every start. Newer builds from this source keep the setting you left.
+- **`TXINH`** in SETTINGS blocks transmitting altogether. Firmware up to and including v1.0.2 sets it back to `ON` at every start. From v1.0.3 it stays as you left it.
 - **Phone tones when you press PTT?** Turn off `ANI-TX` in SETTINGS. It is off by default.
 
 You are responsible for what you transmit. Most of these frequencies need a licence.
