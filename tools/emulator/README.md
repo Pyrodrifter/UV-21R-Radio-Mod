@@ -1,7 +1,7 @@
 # Screen emulator
 
 > For the UV-21R's upright 128x160 screen, add `--features uv21r-nrf` to the command below. The window then
-> looks like a UV-21R, with an OK key in the arrows. Only the nine apps in `apps/` are laid out for it; the
+> looks like a UV-21R, with an OK key in the arrows. Only the apps in `apps/` are laid out for it; the
 > others open but may be cut off. The rest of this page was written for the UV-5RM's 160x128 screen.
 
 A window on the PC that shows the radio's 160×128 screen, so you can work on app UI without
@@ -9,7 +9,7 @@ flashing anything. It runs the real app sources from `firmware-source/apps` and 
 menu-list and backdrop drawing code, so what you see is what the radio draws.
 
 ```
-cargo run --release --manifest-path tools/emulator/Cargo.toml --target-dir C:/t/emu
+cargo run --release --bin emu --manifest-path tools/emulator/Cargo.toml --target-dir C:/t/emu
 ```
 
 The first start builds every app (about a minute). After that, edit an app's source and press

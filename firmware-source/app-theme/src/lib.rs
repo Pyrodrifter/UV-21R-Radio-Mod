@@ -8,7 +8,7 @@
 //! `bf5rh-abi` so the ABI hash, and with it every installed app, stays valid.
 #![no_std]
 
-use bf5rh_abi::Api;
+use bf5rh_abi::{Api, AppResult};
 
 /// The screen an app is laid out for. `--cfg uv21r` builds are for the UV-21R,
 /// whose screen stands upright; `load` tells the firmware not to scale them.
@@ -116,4 +116,11 @@ pub fn row(api: &Api, y: i16, h: u16, on: bool) -> u16 {
 #[inline(never)]
 pub fn pal() -> &'static Palette {
     unsafe { &*core::ptr::addr_of!(CURRENT) }
+}
+
+/// Wrap `app_entry`'s result in this. The AR-5RM's app folders need it; here an app always
+/// stands on its own, and nothing changes.
+#[inline(always)]
+pub fn in_folder(_api: &Api, result: AppResult, _leave: impl FnOnce()) -> AppResult {
+    result
 }

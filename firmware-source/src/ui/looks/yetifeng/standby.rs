@@ -357,7 +357,7 @@ where
 {
     let t = theme::t();
     fill(lcd, LABEL_X, top, SCREEN_W - LABEL_X, RH, t.bg);
-    fill(lcd, 0, top + RH, SCREEN_W, RH + 2, t.bg);
+    fill(lcd, 0, top + RH, SCREEN_W, RH + 3, t.bg);
     draw_label(lcd, app, i, top);
     draw_tags(lcd, app, i, top + RH + 2);
 
@@ -421,9 +421,10 @@ where
     ] {
         if !label.is_empty() {
             // A pixel of the block to the left of the first letter.
-            fill(lcd, x, top, 1, RH - 1, color);
+            fill(lcd, x, top, 1, RH, color);
             let end = text(lcd, label, x + 1, top, 1, t.bg, color);
-            fill(lcd, x, top + RH - 1, end - x, 1, t.bg);
+            // And one below, or the feet of the letters would be lost in the black.
+            fill(lcd, x, top + RH, end - x, 1, color);
             x = end + CW - 1;
         }
     }

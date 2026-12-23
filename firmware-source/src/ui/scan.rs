@@ -50,7 +50,10 @@ where
                 draw_header(lcd, app);
             }
             if prev.freq_hz != snap.freq_hz {
+                #[cfg(not(feature = "ui-outrun"))]
                 fill(lcd, 8, FREQ_Y, SCREEN_W - 16, 28, theme::t().card);
+                #[cfg(feature = "ui-outrun")]
+                super::standby::scene(lcd, 8, FREQ_Y, SCREEN_W - 16, 28);
                 draw_big_freq(lcd, snap.freq_hz, FREQ_Y);
             }
         }
@@ -83,7 +86,10 @@ where
     what.write_str(if app.scan_direction_up() { " UP" } else { " DN" }).ok();
     title_bar(lcd, "SCAN", what.as_str());
 
+    #[cfg(not(feature = "ui-outrun"))]
     fill(lcd, 8, HEADER_Y, SCREEN_W - 16, 10, t.card);
+    #[cfg(feature = "ui-outrun")]
+    super::standby::scene(lcd, 8, HEADER_Y, SCREEN_W - 16, 10);
     if app.watching_is_channel_mode() {
         let mut label: TextBuf<8> = TextBuf::new();
         label.write_str("CH ").ok();

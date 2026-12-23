@@ -257,7 +257,7 @@ fn seg_freq<D>(
     }
     let text = core::str::from_utf8(&shown).unwrap_or("");
     let x = CARD_X + CARD_W - 4 - 94 - 2 * SMALL_W;
-    let end = name::line(lcd, text, &FONT_9X18, x, mid, (3, 3, 1), if typed.is_some() { t.warn } else { color });
+    let end = name::line(lcd, text, &FONT_9X18, x, mid, (3, 3, 0), if typed.is_some() { t.warn } else { color });
     if typed.is_none() {
         let mut tail: TextBuf<4> = TextBuf::new();
         num(&mut tail, hz / 10 % 100, 2);
@@ -501,7 +501,7 @@ where
     paint(lcd, app, x, y, BADGE_X - x, h, true);
 
     if !big {
-        x = bold(lcd, if i == 0 { "A" } else { "B" }, &FONT_6X10, x, y + 2, if is_master { t.accent } else { t.dim }) + 2;
+        x = bold(lcd, if i == 0 { "A" } else { "B" }, &FONT_6X10, x, y + 2, if is_master { t.accent } else { t.dim }) + 5;
     }
 
     // The channel box: memory number, input in progress, or VFO.
@@ -563,7 +563,7 @@ where
     }
     let name = app.side_name_str(i);
     if app.channel_display_mode() == ChannelDisplayMode::Name && app.side_is_channel_mode(i) && !name.is_empty() {
-        name::draw(lcd, name::split(name, 8), &FONT_9X18, (CARD_X + EDGE_W + 4, 114), (mid, 23), (3, 1), name::Align::Left, color);
+        name::draw(lcd, name::split(name, 8), &FONT_9X18, (CARD_X + EDGE_W + 4, 114), (mid, 23), (3, 0), name::Align::Left, color);
         return;
     }
     seg_freq(lcd, t, shown_freq(app, i), mid, color, None);
