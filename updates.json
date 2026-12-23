@@ -1,0 +1,123 @@
+{
+  "format": "uv-21r-updates-v1",
+  "version": "1.1.0",
+  "date": "2026-12-23",
+  "notes": "24 more UIs with menus of their own, four color schemes for each of the 30 UIs, and nine more apps. The standard firmware is the same as in v1.0.3.",
+  "firmware": {
+    "name": "UV-21R Radio Mod v1.0.3",
+    "path": "firmware/UV-21R_NRF_v1.0.3.BF",
+    "size": 60596,
+    "sha256": "0fda0d6da593f7aeb26a50851ec555a0993092681af89239056ed7cf7233f2ca"
+  },
+  "apps": [
+    {
+      "name": "ACTIVITY LOG",
+      "path": "apps/activity log.app",
+      "size": 3992,
+      "sha256": "bd31da3712d4005575737091ec75eb237ce75b35149406aade69d603502f0ec2"
+    },
+    {
+      "name": "ARCADE",
+      "path": "apps/arcade.app",
+      "size": 19120,
+      "sha256": "5a89b801f7d255e673545bdcd4dbddd1f73f090f840f875f2bd760498f0016db"
+    },
+    {
+      "name": "ARCADE 2",
+      "path": "apps/arcade 2.app",
+      "size": 19416,
+      "sha256": "9b84fe117a6565d743b4f07d22440810ca65913fe2c5d5f0a57a2c27e4685686"
+    },
+    {
+      "name": "BOARD GAMES",
+      "path": "apps/board games.app",
+      "size": 24396,
+      "sha256": "2b31b26a7840afc494de163e82344e47bcd6d06dfcd2bb6c6051666d4273a974"
+    },
+    {
+      "name": "BRAIN GAMES",
+      "path": "apps/brain games.app",
+      "size": 21716,
+      "sha256": "63a46a6c722928d327533cb78efc542ad2bcb491b85fdb38793cbb62964ca6cb"
+    },
+    {
+      "name": "CHAN MGR",
+      "path": "apps/chan mgr.app",
+      "size": 7884,
+      "sha256": "82c9592d66149b8b1f9cbc625a97c1ec12b69a9b53756e5c70298511951d13b5"
+    },
+    {
+      "name": "FM",
+      "path": "apps/fm.app",
+      "size": 8008,
+      "sha256": "85021352dcd778fa5d5bc79de2a3ed71ce39e1b27fdab1e779a0899133437e03"
+    },
+    {
+      "name": "MORSE",
+      "path": "apps/morse.app",
+      "size": 10920,
+      "sha256": "8c7111d89fef1028adc3c66ce3188bdc16c80eaf2dfcb91fa75eb9120ef3692c"
+    },
+    {
+      "name": "PUZZLES",
+      "path": "apps/puzzles.app",
+      "size": 19274,
+      "sha256": "1526bdcb5ac25aa99b827c713d2f09ac7a1974155f8a76e077bb8527f7096e03"
+    },
+    {
+      "name": "RADIO WATCH",
+      "path": "apps/radio watch.app",
+      "size": 4796,
+      "sha256": "11ed8bb46e11e5ad558e869a17fadabecd2e2313965fc6ff22965d9569bcfa00"
+    },
+    {
+      "name": "SATELLITE RX",
+      "path": "apps/satellite rx.app",
+      "size": 6676,
+      "sha256": "890bf127a43684e1a891f8f000a0fa231f7af6548cd5f132b30214b25da1c1f5"
+    },
+    {
+      "name": "SEARCH/QT SCAN",
+      "path": "apps/search qt scan.app",
+      "size": 3940,
+      "sha256": "489a88d9b672e9efb1db48dffe60817fbabae2708a032b7795ef17505fde7ffa"
+    },
+    {
+      "name": "SETTINGS",
+      "path": "apps/settings.app",
+      "size": 23520,
+      "sha256": "964f308cffb79302df39134c8a4b369db7c08a1ef433f76867826ef94768ebc7"
+    },
+    {
+      "name": "SIGNAL GRAPH",
+      "path": "apps/signal graph.app",
+      "size": 2448,
+      "sha256": "25bc9bd8858f85650851f33ada8b4c8da2d44f279931e65ca1df3e94c09ed7b4"
+    },
+    {
+      "name": "SSTV",
+      "path": "apps/sstv.app",
+      "size": 6124,
+      "sha256": "9ff098288e073abcee81011e9aeabb53578ecd2082416fa19c85b3dc42da8b6c"
+    },
+    {
+      "name": "TEXT",
+      "path": "apps/text.app",
+      "size": 7836,
+      "sha256": "3fc6bf941f262def291f5d92b11fd12da865933962d712d067cad7277aa9c1f4"
+    },
+    {
+      "name": "TOOLBOX",
+      "path": "apps/toolbox.app",
+      "size": 14052,
+      "sha256": "2b917032d49e7d183215cd9d709d21fb39e9dadafd8ff770031270198860106e"
+    },
+    {
+      "name": "WEATHER",
+      "path": "apps/weather.app",
+      "size": 2140,
+      "sha256": "81fe17a1514060389305e062935f69113c102c3d70508ed00a3ce1fc371f7fb2"
+    }
+  ],
+  "themes": []
+}
