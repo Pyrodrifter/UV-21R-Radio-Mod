@@ -16,6 +16,7 @@ from pathlib import Path
 from startup_tones import MORSE_NAME, tones
 from theme_edits import EDITS as THEME_EDITS
 from tx_edits import EDITS as TX_EDITS
+from ui_edits import choices as ui_choices, edits as ui_edits
 
 SOURCE_COMMIT = "e42fad6"
 SOURCE_SHA256 = "6e7da741e12dd69593e070ccba6804025fcc736c9e5883621f6529f47e69a990"
@@ -81,7 +82,8 @@ swap('<button id="slotsStandard" data-has="bundled">', '<button id="slotsStandar
 swap("presetSlots(STANDARD_APPS)", 'presetSlots(radioId() === "uv21r" ? uv21rBundle().map(app => app.name) : STANDARD_APPS)')
 
 # This project's firmware: offered on the Apps & firmware page, and refused for any other radio.
-known = {sha: f"UV-21R Radio Mod {VERSION}", **OLD_FIRMWARE}
+uis, ui_firmware = ui_choices(VERSION)
+known = {sha: f"UV-21R Radio Mod {VERSION}", **ui_firmware, **OLD_FIRMWARE}
 swap("const KNOWN_FIRMWARE = {\n", "const KNOWN_FIRMWARE = {\n" + "".join(f'  "{k}": ["uv21r", {json.dumps(v)}],\n' for k, v in known.items()))
 entry = {"id": "uv21r", "name": f"UV-21R Radio Mod {VERSION}", "by": "Pyrodrifter", "date": DATE, "about": "For the NRF board only. Its apps are included in this CPS.",
          "file": firmware.name, "size": len(raw), "sha": sha, "repo": "Pyrodrifter/UV-21R-Radio-Mod", "commit": FIRMWARE_COMMIT, "path": f"firmware/{firmware.name}"}
@@ -222,6 +224,10 @@ swap("""    appearanceStatus(`${name} is ready. ${appearance ? "Write and verify
 swap("  if (!busy) modules.animation.open?.([new File([", """  if (busy) return;
   $("readyToneNote").textContent = readyTone(button.dataset.animation);
   modules.animation.open?.([new File([""")
+
+# The UI picker on the Apps & firmware page.
+for old, new in ui_edits(uis):
+    swap(old, new)
 
 # Start set to the UV-21R, and remember a change separately from the AR-5RM page.
 swap('const RADIO_SAVED = "cps-radio";', 'const RADIO_SAVED = "cps-radio-uv21r";')

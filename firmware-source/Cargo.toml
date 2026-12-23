@@ -18,6 +18,12 @@ ar5rm-nrf-bench-full-power = ["ar5rm-nrf"]
 # UV-21R (NRF): the AR-5RM board with the same 128x160 panel mounted
 # portrait, on a board wired like the UV-K6. See docs/HARDWARE.md.
 uv21r-nrf = ["ar5rm-nrf"]
+# Another UI instead of the current one; at most one (src/ui/looks).
+ui-original = []
+ui-rounded = []
+ui-clean = []
+ui-yetifeng = []
+ui-kestrel = []
 
 [dependencies]
 cortex-m = "0.7"
