@@ -4830,7 +4830,8 @@ function renderYetiThemes() {
 /* ---------- firmware this CPS recognizes ---------- */
 /* SHA-256 of the .BF files the projects publish, so one for another radio is caught before it is flashed. */
 const KNOWN_FIRMWARE = {
-  "e91726c85b839ce5499269c0d9a81b473ce183d62f6a7b195a24d78eb895ad38": ["uv21r", "UV-21R Radio Mod v1.0.2"],
+  "0fda0d6da593f7aeb26a50851ec555a0993092681af89239056ed7cf7233f2ca": ["uv21r", "UV-21R Radio Mod v1.0.3"],
+  "e91726c85b839ce5499269c0d9a81b473ce183d62f6a7b195a24d78eb895ad38": ["uv21r", "UV-21R Radio Mod v1.0.2, which can transmit on part of the airband"],
   "48ca2a1c7e9ef856cbda028bcc13ecb23a9e033138df227d0bbefac6e1ea91b2": ["uv21r", "UV-21R Radio Mod v1.0.1, which transmits without voice"],
   "a6a002468e61ef3df7976ac63ab94b69570a118309aba6ffafa07902bc0693d2": ["ar5rm", "the AR-5RM NRF baseline"],
   "edb886a0c2bcce13923c6ab091fd3db919bd20adc51041d389ef10bb66dd0acf": ["ar5rm", "the AR-5RM NRF baseline v0.2.0, Low power only"],
@@ -4851,7 +4852,7 @@ const KNOWN_FIRMWARE = {
 /* Firmware the CPS can download. Each is one exact file: the commit fixes which, and size and SHA-256 are checked, so
    a project's later change can't slip in unseen. To offer a newer one, update its line here and in KNOWN_FIRMWARE. */
 const FIRMWARE_FILES = [
-  {"id": "uv21r", "name": "UV-21R Radio Mod v1.0.2", "by": "Pyrodrifter", "date": "2026-12-22", "about": "For the NRF board only. Its apps are included in this CPS.", "file": "UV-21R_NRF_v1.0.2.BF", "size": 61088, "sha": "e91726c85b839ce5499269c0d9a81b473ce183d62f6a7b195a24d78eb895ad38", "repo": "Pyrodrifter/UV-21R-Radio-Mod", "commit": "4a40f0217adb1263dba4e9cfc1c70bddffa309a8", "path": "firmware/UV-21R_NRF_v1.0.2.BF"},
+  {"id": "uv21r", "name": "UV-21R Radio Mod v1.0.3", "by": "Pyrodrifter", "date": "2026-12-23", "about": "For the NRF board only. Its apps are included in this CPS.", "file": "UV-21R_NRF_v1.0.3.BF", "size": 60596, "sha": "0fda0d6da593f7aeb26a50851ec555a0993092681af89239056ed7cf7233f2ca", "repo": "Pyrodrifter/UV-21R-Radio-Mod", "commit": "d43b685a0fb314a82c412b5cb34150ff6ebdcfb1", "path": "firmware/UV-21R_NRF_v1.0.3.BF"},
   { id: "ar5rm", name: "AR-5RM Clean", by: "this project", date: "2026-11-08", about: "The earlier design. Current apps open in the Night Ops colors.",
     file: "AR-5RM_NRF_CLEAN.BF", size: 60692, sha: "b948bc4a58f54c1c383bb84fe2bc28ccde220f4dea5e4a80b27f4facf1058b12",
     repo: "Pyrodrifter/AR-5RM-Radio-Mod", commit: "f9448124ff826b0f601a2dae7a6c48dc88e42d8b", path: "AR-5RM Firmware/AR-5RM_NRF_CLEAN.BF" },
