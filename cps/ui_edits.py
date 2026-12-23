@@ -51,7 +51,7 @@ PANEL = """      <section id="uiPanel" class="panel pad" aria-labelledby="uiTitl
           <h2 id="uiTitle">Choose your UI</h2>
           <label class="ui-colors">Show in <select id="uiColors"></select></label>
         </div>
-        <p class="muted">Each is this project's firmware with a different set of screens. Apps keep their own look, in the same colors. Changing the UI means flashing. All of them have two more keys: hold <b>7</b> for dual watch and hold <b>9</b> for brightness.</p>
+        <p class="muted">Each is this project's firmware with a different set of screens. Apps keep their own look, in the same colors. Changing the UI means flashing. In all of them the centre key opens the mode menu, and there are two more keys: hold <b>7</b> for dual watch and hold <b>9</b> for brightness.</p>
         <ul id="uiList" class="ui-list"></ul>
       </section>
 """

@@ -34,6 +34,9 @@ pub enum KeyId {
     Band,
     Side1,
     Side2,
+    /// The UV-21R's centre key. `keys::dispatch` turns it into BAND or MENU.
+    #[cfg(feature = "uv21r-nrf")]
+    Centre,
 }
 
 impl KeyId {
@@ -169,12 +172,11 @@ impl<'a> Keypad<'a> {
             board::set_keypad_row(self.gpiob, phase);
             delay::us(syst, SETTLE_US);
             if let Some(col) = board::read_keypad_column(self.gpiob) {
-                // The UV-21R's fifth line, PB0: A/B, V/M and the centre key,
-                // which is a second MENU.
+                // The UV-21R's fifth line, PB0: A/B, V/M and the centre key.
                 #[cfg(feature = "uv21r-nrf")]
                 if col == 4 {
                     board::set_keypad_rows_idle(self.gpiob);
-                    return [None, Some(KeyId::Vm), Some(KeyId::Menu), Some(KeyId::Ab), None]
+                    return [None, Some(KeyId::Vm), Some(KeyId::Centre), Some(KeyId::Ab), None]
                         [phase as usize];
                 }
                 if let Some(key) = KEY_TABLE[phase as usize][col as usize] {

@@ -31,8 +31,8 @@ HERE = ROOT / "tools"
 SOURCE = ROOT / "firmware-source"
 OUT = ROOT / "firmware"
 DOCS = ROOT / "docs/screenshots/ui"
-# The current UI as it runs on a real radio: v1.0.3 with the hold 7 and hold 9 keys.
-CURRENT = "9900aa231fd8cad96e43da4079ec177277d418edf5d896eaa75b8d699d270e07"
+# The current UI: v1.0.3 with the hold 7 and hold 9 keys, and the centre key for the mode menu.
+CURRENT = "8d25ad9963d602050bfa219907a1c643a263ef7caa6eb374262e5b0759b9e399"
 W, H = 128, 160
 FLAGS = "-C link-arg=-Tlink.x -C link-arg=--icf=all -C llvm-args=-enable-machine-outliner=always"
 KEYS = ["bg", "card", "card_hi", "line", "text", "dim", "accent", "ok", "warn", "alert"]
@@ -198,7 +198,7 @@ def main():
         seen = {name: pool.submit(screens, name, work) for name in OWN}
         built = {name: job.result() for name, job in built.items()}
         seen = {name: job.result() for name, job in seen.items()}
-    assert hashlib.sha256(built["current"]).hexdigest() == CURRENT, "the current UI isn't the build that ran on a radio any more"
+    assert hashlib.sha256(built["current"]).hexdigest() == CURRENT, "the current UI changed: check it, then update CURRENT"
     shots = {name: encode(name, pages) for name, pages in seen.items()}
     for name, bf in built.items():
         picture(name, seen[name])

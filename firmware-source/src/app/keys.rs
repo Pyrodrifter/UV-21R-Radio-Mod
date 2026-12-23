@@ -11,7 +11,7 @@ use crate::device::keypad::{KeyEvent, KeyEventKind, KeyId};
 use cortex_m::peripheral::SYST;
 
 // top-level dispatch
-pub(super) fn dispatch(app: &mut App, syst: &mut SYST, ev: KeyEvent) {
+pub(super) fn dispatch(app: &mut App, syst: &mut SYST, #[allow(unused_mut)] mut ev: KeyEvent) {
     if app.key_lock
         && !matches!(ev.key, KeyId::Side1 | KeyId::Side2)
         && !matches!((ev.key, ev.kind), (KeyId::Asterisk, KeyEventKind::Long))
@@ -31,6 +31,15 @@ pub(super) fn dispatch(app: &mut App, syst: &mut SYST, ev: KeyEvent) {
     {
         dispatch_tx_tone(app, syst, ev);
         return;
+    }
+
+    // The UV-21R's centre key opens the mode menu from the home screen. While a
+    // channel or number is typed, and in menus and apps, it is a second MENU.
+    // It comes after the TX tone, so it never transmits.
+    #[cfg(feature = "uv21r-nrf")]
+    if ev.key == KeyId::Centre {
+        let home = app.mode == Mode::Standby && app.input.len == 0 && app.dtmf_dial.is_none();
+        ev.key = if home { KeyId::Band } else { KeyId::Menu };
     }
 
     // While transmitting, no other key does anything (the TX-tone key above

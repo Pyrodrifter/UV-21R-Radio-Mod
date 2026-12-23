@@ -59,9 +59,8 @@ to right above. Current, Clean and Rounded are this project's. The others were r
 - **Yetifeng**, by [bryceroyal](https://github.com/bryceroyal/Yetifeng5RM) (GPL-3.0)
 - **Kestrel**, by [polystirenman](https://github.com/polystirenman/UV-5RM-Kestrel) (GPL-3.0)
 
-They are the same firmware apart from the screens, and every theme works on all of them. All six have two keys that v1.0.3
-doesn't: hold **7** for dual watch and hold **9** for screen brightness. Features that only exist in the other projects' own firmware are not included. **Never flash those projects' own files on a UV-21R.** The five other UIs
-have been checked in the emulator, not yet on a radio.
+They are the same firmware apart from the screens, and every theme works on all of them. All six have three key
+functions that v1.0.3 doesn't: the centre key opens the mode menu, hold **7** is dual watch and hold **9** is screen brightness. Features that only exist in the other projects' own firmware are not included. **Never flash those projects' own files on a UV-21R.** All six run on a real UV-21R.
 
 ### Themes
 
@@ -106,6 +105,7 @@ have been checked in the emulator, not yet on a radio.
 |---|---|
 | **Checked on the radio** | FM, VHF and UHF receive, airband AM, FM broadcast, transmit with voice on VHF and UHF, every key, the light, the red and green LEDs, switching off, and saving settings and channels |
 | **Checked on the radio** | The CPS: reading and writing channels, settings, themes, the startup picture, a startup animation and an app, each read back and compared, and flashing the firmware |
+| **Checked on the radio** | All six UIs, each flashed in turn: the screens, the centre key and the hold keys work, and channels, settings and apps read back intact |
 | **With PTT, into a dummy load** | The airband block, in v1.0.3: the radio refuses to transmit on 136-137 and 225-260 MHz, and an SDR saw nothing there. The check in the finished firmware was also run on 480,000 frequencies from 0 to 1,200 MHz |
 | **Not measured** | **Transmit power.** Low, Mid and High use the radio's own factory calibration and Baofeng's drive settings, but nobody has put a power meter on it. Only Low has been listened to |
 | **Not tested** | **The low-battery limit.** Below about 6.0 V the radio shows `TX PROHIBITED` instead of transmitting, by the same rule as Baofeng's UV-K6 firmware. It hasn't been tried with a flat battery |
@@ -115,7 +115,7 @@ have been checked in the emulator, not yet on a radio.
 
 | Key | What it does |
 |---|---|
-| **OK** (centre) | The same as MENU |
+| **OK** (centre) | Opens the mode menu, to choose a band or service. In menus and apps, and while you type a channel, it's OK, the same as MENU. In v1.0.3 it's always the same as MENU. |
 | **VFO/MR** | Switches between frequency and channel mode |
 | **A/B** | Switches between the two sides |
 | Hold **7** | Turn dual watch on or off (the UI files, not v1.0.3) |
