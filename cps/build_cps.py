@@ -1,5 +1,8 @@
 """Build UV-21R_CPS.html from the AR-5RM Radio Mod CPS page.
 
+This is the old builder. The CPS is now made in https://github.com/Pyrodrifter/Radio-Mod-CPS,
+and running this replaces UV-21R_CPS.html with an older version of it.
+
   build_cps.py PATH/TO/AR-5RM_CPS.html
 
 The page comes from https://github.com/Pyrodrifter/AR-5RM-Radio-Mod at SOURCE_COMMIT. This edition starts set to the

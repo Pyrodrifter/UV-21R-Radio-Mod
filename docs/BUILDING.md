@@ -19,5 +19,4 @@ path changes the order of their code.
 - [UI builder](../tools/build_uis.py): makes the firmware and pictures for every UI.
 - [Screen emulator](../tools/emulator/README.md): run the screens and apps on a PC.
 - [Hardware notes](HARDWARE.md): the pin map and how it was found.
-- [CPS builder](../cps/build_cps.py): makes `UV-21R_CPS.html` from the
-  [AR-5RM Radio Mod CPS](https://github.com/Pyrodrifter/AR-5RM-Radio-Mod#the-cps) page.
+- [Radio Mod CPS](https://github.com/Pyrodrifter/Radio-Mod-CPS): makes `UV-21R_CPS.html`. This project keeps a copy of the finished page.

@@ -35,51 +35,31 @@ If yours says anything else, **don't flash it**. The "UV-21R V2" with an RDA1846
 
 ## Install
 
-You need:
+You need a Baofeng programming cable, a PC with Chrome or Edge, and one file. You can start from the factory firmware.
 
-- a Baofeng programming cable
-- [Python](https://www.python.org/downloads/) with pyserial: `python -m pip install pyserial`
-- this project: **Code** → **Download ZIP** above, then unpack it
+1. **Get the CPS:** open [UV-21R_CPS.html](UV-21R_CPS.html), select **Download raw file** at the top right, then open the file in Chrome or Edge.
+2. **Choose a look:** open **Apps & firmware** and select **Use this UI** under the one you like.
+3. **Flash mode:** plug in the cable. Take the battery out for 10 seconds and put it back. Hold **both side keys below PTT** and turn the radio on. The screen stays dark and the light comes on.
+4. **Flash:** tick the box, select **Flash firmware** and choose the cable's port. Don't touch the radio until it's done.
+5. **Add the apps:** when the radio shows its home screen, select **Read slots**, then **Standard nine**, then **Write apps**.
 
-Run everything from the unpacked folder, and change `COM7` to your port.
+![The flashing steps in the CPS](docs/screenshots/cps-flash.png)
 
-### 1. Back up the radio
+To update later, do the same again. Your channels, settings, messages and scores stay.
 
-Do this while it still runs the factory firmware. Turn it on normally. This only reads:
+> [!TIP]
+> **Still on factory firmware? Save a copy of its channels first.** Turn the radio on normally and select
+> **Back up factory radio** on the same page. It doesn't save the factory firmware itself. The button is new and has only been tested against simulated radios,
+> so if it fails, use [one Python command](docs/INSTALL.md#back-up-a-factory-radio).
 
-```
-python tools/radio_read.py COM7 backup/factory_memory.img
-```
-
-### 2. Enter flash mode
-
-Take the battery out for 10 seconds and put it back. Hold **both side keys below PTT** and
-turn the radio on. The screen stays dark and the light comes on. Check that it answers (this writes nothing):
-
-```
-python tools/bootloader_probe.py COM7
-```
-
-### 3. Flash the firmware
-
-```
-python tools/flash_bf.py firmware/UV-21R_NRF_v1.0.3.BF COM7 0fda0d6da593f7ae
-```
-
-### 4. Install the apps
-
-Wait for the home screen, then:
-
-```
-python tools/install_apps.py COM7 apps backup/slots
-```
-
-To update later, repeat steps 2 to 4 with a new backup folder name in step 4. Your channels, settings, messages
-and scores stay.
+> [!NOTE]
+> The CPS has flashed a real UV-21R that already ran this firmware. Over the factory firmware, only the
+> [command-line tool](docs/INSTALL.md) has been used so far. Both send the same data to the radio's bootloader.
 
 > [!IMPORTANT]
 > **Unplug the cable before you transmit**, and always have an antenna or a dummy load fitted.
 
+If flashing stops partway, repeat steps 3 and 4. You can also do it all [from the command line](docs/INSTALL.md).
 
 ## Apps
 
@@ -128,15 +108,14 @@ RADIO WATCH and SATELLITE RX open, but have nothing to work with yet: the CPS do
 ## The CPS
 
 CHIRP no longer works with the radio after flashing. **[UV-21R_CPS.html](UV-21R_CPS.html)** takes its place: one offline
-file that edits channels, settings, side keys and looks, installs apps and flashes firmware.
+file that edits channels, settings, side keys and looks, installs apps and flashes firmware. Its source is in
+[Radio Mod CPS](https://github.com/Pyrodrifter/Radio-Mod-CPS).
 
 ![The CPS with the nine apps chosen](docs/screenshots/cps.png)
 
-1. Download it from the [latest release](https://github.com/Pyrodrifter/UV-21R-Radio-Mod/releases/latest) and open it in Chrome or Edge.
+1. Open the file you downloaded in the [install steps](#install).
 2. Turn the radio on, plug in the cable, choose **Read radio** and pick the cable's port.
 3. Make your changes and write them. It saves a backup of the radio first.
-
-For the first install, use the [install steps](#install): the CPS can't back up the factory firmware.
 
 ## Keys
 
@@ -188,7 +167,7 @@ what you transmit. Most of these frequencies need a licence.
 <a href="docs/HARDWARE.md"><img src="docs/screenshots/card-hardware.png" width="24%" alt="Hardware notes"></a>
 </div>
 
-[Looks](docs/LOOKS.md) · [What has been tested](docs/TESTED.md) · [Building from source](docs/BUILDING.md) · [Hardware notes](docs/HARDWARE.md)
+[Command-line install](docs/INSTALL.md) · [Looks](docs/LOOKS.md) · [What has been tested](docs/TESTED.md) · [Building from source](docs/BUILDING.md) · [Hardware notes](docs/HARDWARE.md)
 
 ## Credits and license
 
