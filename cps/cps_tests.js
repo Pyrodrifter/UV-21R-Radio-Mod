@@ -81,3 +81,21 @@ test("offers the animations in cps/animations, which fit the radio's format pixe
     }
   `);
 });
+test("every ready-made picture and animation has a startup tone the radio can play", () => {
+  const art = [...page.matchAll(/data-(?:ready|picture|animation)="([^"]+)"/g)].map(m => m[1]).sort();
+  const listed = page.match(/<select id="tunePreset">([\s\S]*?)<\/select>/)[1];
+  const offered = [...listed.matchAll(/<optgroup[^>]*>([\s\S]*?)<\/optgroup>/g)].flatMap(g => [...g[1].matchAll(/value="([^"]+)"/g)].map(m => m[1]));
+  assert.equal(art.length, 14);
+  assert.deepEqual(offered.sort(), art);
+  return run(`
+    assert.equal(Object.keys(ART_TUNES).sort().join(), "${art.join()}");
+    for (const name of Object.keys(ART_TUNES)) {
+      assert.ok(!TUNE_PRESETS[name], name);
+      const text = artTune(name), bytes = parseBootTune(text), notes = tuneNotes(text);
+      assert.equal(formatBootTune(bytes), text, name);
+      assert.equal(notes.length, ART_TUNES[name].split(" ").length, name);
+      assert.ok(notes.length <= 48 && notes.some(n => n.note), name);
+      assert.ok(notes.reduce((t, n) => t + n.length, 0) <= 128, name + " is longer than an animation");
+    }
+  `);
+});

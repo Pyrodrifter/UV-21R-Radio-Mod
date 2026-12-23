@@ -184,6 +184,10 @@ The radio can also play an animation when it starts, in place of the picture. Op
 and choose **Write to radio**, or make your own from a GIF, pictures or a short video. **Remove from radio** brings
 the picture back. Pressing the power key skips it.
 
+Each one has a startup tone made for it, and the animations' tones follow what happens on the screen. Tick **With its
+startup tone** before you pick, or find them in the list on the **Startup tone** page. Tones are written from there, or
+together with a picture.
+
 ![Startup animations: Liftoff, Campfire, Visitors and Lighthouse](docs/screenshots/animations.gif)
 
 ### Lists and passes

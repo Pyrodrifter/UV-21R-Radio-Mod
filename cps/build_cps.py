@@ -13,6 +13,8 @@ import json
 import sys
 from pathlib import Path
 
+from startup_tones import MORSE_NAME, tones
+
 SOURCE_COMMIT = "e42fad6"
 SOURCE_SHA256 = "6e7da741e12dd69593e070ccba6804025fcc736c9e5883621f6529f47e69a990"
 VERSION, DATE = "v1.0.2", "2026-12-22"
@@ -151,6 +153,61 @@ swap('for (const id of ["updatesPanel", "animationPanel"]) for', """for (const b
   if (!busy) modules.animation.open?.([new File([fromBase64(button.querySelector("img").src.split(",")[1])], button.textContent.trim() + ".gif", { type: "image/gif" })]);
 });
 for (const id of ["updatesPanel", "animationPanel"]) for""")
+
+# The tones that go with them, in the tune list and beside the pictures.
+art_tones = tones()
+assert sorted(art_tones) == sorted([*PICTURES, *ANIMATIONS])
+options = "".join(f'        <optgroup label="{label}">' + "".join(
+    f'<option value="{name}">{title}{f" ({MORSE_NAME} in Morse code)" if name == "beacon" else ""}</option>' for name, title in titles.items()) + "</optgroup>\n"
+    for label, titles in [("Made for the startup animations", ANIMATIONS), ("Made for the startup pictures", PICTURES)])
+swap('        <option value="">Choose a tune</option>\n', '        <option value="">Choose a tune</option>\n' + options)
+swap("// The library the radio's four themes are picked from:", """// The tones made for the ready-made startup pictures and animations, as "note.length" pairs.
+const ART_TUNES = { %s };
+const artTune = name => ART_TUNES[name].replaceAll(".", ", ").replaceAll(/ (?=\\d+,)/g, "\\n");
+// The library the radio's four themes are picked from:""".replace("%s", ", ".join(f'"{name}": "{tune}"' for name, tune in art_tones.items())))
+swap("""  const preset = TUNE_PRESETS[$("tunePreset").value];
+  if (!preset) {""", """  const chosen = $("tunePreset").value, preset = TUNE_PRESETS[chosen];
+  if (ART_TUNES[chosen]) { loadTune(artTune(chosen), "Tune loaded. Play it, then write it to the radio."); return; }
+  if (!preset) {""")
+box = '<label class="check ready-tone"><input type="checkbox" data-ready-tone> With its startup tone</label>'
+swap("""              </div>
+            </div>
+          </section>
+          <section class="artwork picture" aria-labelledby="backgroundTitle\"""", f"""              </div>
+              {box}
+            </div>
+          </section>
+          <section class="artwork picture" aria-labelledby="backgroundTitle\"""")
+swap("""          </div>
+        </section>
+        <div id="animationPanel\"""", f"""          </div>
+          {box}
+          <p id="readyToneNote" class="muted" role="status"></p>
+        </section>
+        <div id="animationPanel\"""")
+swap(".artwork .ready-title { margin: 16px 0 8px; }\n", ".artwork .ready-title { margin: 16px 0 8px; }\n.ready-tone { margin-top: 12px; }\n")
+swap('for (const button of $("readyPictures")', """/* Loads the tone that goes with a ready-made picture or animation, if that is asked for. */
+const toneBoxes = document.querySelectorAll?.("[data-ready-tone]") ?? [];
+let readyChosen = "";
+for (const box of toneBoxes) box.addEventListener("change", () => {
+  for (const other of toneBoxes) other.checked = box.checked;
+  $("readyToneNote").textContent = readyChosen ? readyTone(readyChosen) : "";
+});
+function readyTone(name) {
+  readyChosen = name;
+  if (![...toneBoxes].some(box => box.checked)) return "";
+  if (!settingsRecord || !settingsRecord[BOOT_SOUND_BYTE]) $("bootSound").value = "1";
+  $("tunePreset").value = name;
+  loadTune(artTune(name), "");
+  return "Its tone is ready too. Write it from the Startup tone page.";
+}
+for (const button of $("readyPictures")""")
+swap("""    appearanceStatus(`${name} is ready. ${appearance ? "Write and verify puts it on the radio." : "Read appearance, then write it."}`);""",
+     """    const tone = readyTone(button.dataset.picture);
+    appearanceStatus(`${name}${tone ? " and its tone are" : " is"} ready. ${appearance ? "Write and verify puts " + (tone ? "them" : "it") + " on the radio." : "Read appearance, then write " + (tone ? "them." : "it.")}`);""")
+swap("  if (!busy) modules.animation.open?.([new File([", """  if (busy) return;
+  $("readyToneNote").textContent = readyTone(button.dataset.animation);
+  modules.animation.open?.([new File([""")
 
 # Start set to the UV-21R, and remember a change separately from the AR-5RM page.
 swap('const RADIO_SAVED = "cps-radio";', 'const RADIO_SAVED = "cps-radio-uv21r";')
