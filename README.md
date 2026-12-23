@@ -175,10 +175,14 @@ You can also edit channels on the radio itself with CHAN MGR.
 
 ### Startup pictures and animations
 
-Ten pictures made for the UV-21R's screen are built in. Open **Appearance**, choose **Read appearance**, pick one
+Twenty-two pictures made for the UV-21R's screen are built in. Open **Appearance**, choose **Read appearance**, pick one
 and choose **Write and verify**. You can also use a picture of your own.
 
 ![Startup pictures: Sunset tower, Carrier, Radar, Night pass, Beacon, City lights, Aurora, Ground station, Terminal and Operator](docs/screenshots/pictures.png)
+
+![3D startup pictures: Handheld, Sky island, Vacuum tubes, Dish array, Rover, Table radio, Meadow and Aquarium](docs/screenshots/pictures-3d.png)
+
+![More 3D startup pictures: Eco city, Arcade cabinet, Submarine and Lava lamps](docs/screenshots/pictures-3d-2.png)
 
 The radio can also play an animation when it starts, in place of the picture. Open **Startup animation**, pick one
 and choose **Write to radio**, or make your own from a GIF, pictures or a short video. **Remove from radio** brings
@@ -190,6 +194,10 @@ together with a picture.
 
 ![Startup animations: Liftoff, Campfire, Visitors and Lighthouse](docs/screenshots/animations.gif)
 
+![3D startup animations: Blocks, Night drive, Orbit, Power on, Strike and Aero](docs/screenshots/animations-3d.gif)
+
+![More 3D startup animations: Turkey, Pipes, Dolphin and Warp](docs/screenshots/animations-3d-2.gif)
+
 ### Lists and passes
 
 RADIO WATCH's lists and SATELLITE RX's passes come from the CPS, and it doesn't have those two pages for the UV-21R
@@ -197,8 +205,8 @@ yet. Until it does, both apps open but have nothing to work with.
 
 ## Transmit limits
 
-- **Bands:** 136-174, 220-260 and 400-520 MHz. `SETTINGS` → `SYSTEM` → `FLOCK` can limit it further.
-- **`TXINH`** in SETTINGS blocks transmitting altogether.
+- **Bands:** 136-174, 220-260 and 400-520 MHz. `SETTINGS` → `SYSTEM` → `FLOCK`, or **Transmit bands** in the CPS, can limit it further. It starts unlocked.
+- **`TXINH`** in SETTINGS blocks transmitting altogether. Firmware up to and including v1.0.2 sets `TXINH` to `ON` at every start. Newer builds from this source keep the setting you left.
 - **Phone tones when you press PTT?** Turn off `ANI-TX` in SETTINGS. It is off by default.
 
 You are responsible for what you transmit. Most of these frequencies need a licence.

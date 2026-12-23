@@ -85,7 +85,7 @@ test("every ready-made picture and animation has a startup tone the radio can pl
   const art = [...page.matchAll(/data-(?:ready|picture|animation)="([^"]+)"/g)].map(m => m[1]).sort();
   const listed = page.match(/<select id="tunePreset">([\s\S]*?)<\/select>/)[1];
   const offered = [...listed.matchAll(/<optgroup[^>]*>([\s\S]*?)<\/optgroup>/g)].flatMap(g => [...g[1].matchAll(/value="([^"]+)"/g)].map(m => m[1]));
-  assert.equal(art.length, 14);
+  assert.equal(art.length, 36);
   assert.deepEqual(offered.sort(), art);
   return run(`
     assert.equal(Object.keys(ART_TUNES).sort().join(), "${art.join()}");
@@ -99,3 +99,20 @@ test("every ready-made picture and animation has a startup tone the radio can pl
     }
   `);
 });
+test("themes can be picked and edited before the radio is read", () => {
+  for (const id of ["themeEdit0", "themeEdit1", "themeEdit2", "themeEdit3"]) assert.ok(page.includes(`id="${id}"`), id);
+  assert.ok(!/<select id="themeSlot\d" disabled>/.test(page));
+  return run(`
+    radioChoice = "uv21r"; assert.equal(appearance, null);
+    chooseTheme(1, themeKey(themeRecord(THEME_LIBRARY[3]))); assert.ok(havePicks());
+    assert.deepEqual(withPicks(defaultThemes()).map(themeName), ["NIGHT OPS", "NIGHT RED", "NAVAL", "LIGHT"]);
+    chooseTheme(1, ""); assert.ok(!havePicks());
+  `);
+});
+test("the band lock can be set, and unlocked is every band the radio is calibrated for", () => run(`
+  radioChoice = "uv21r";
+  const on = freq => txAllowed({ freq, duplex: "", offset: "0" });
+  assert.ok(["136.000", "156.800", "225.500", "446.100", "519.900"].every(on)); assert.ok(!on("121.500"));
+  settingEdits.bandlock = 5; assert.ok(on("446.100") && !on("146.520"));
+  assert.equal(applySettingEdits(new Uint8Array(168), { bandlock: 9 })[29], 9);
+`));

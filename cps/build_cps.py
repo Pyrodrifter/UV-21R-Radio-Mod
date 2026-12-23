@@ -14,6 +14,8 @@ import sys
 from pathlib import Path
 
 from startup_tones import MORSE_NAME, tones
+from theme_edits import EDITS as THEME_EDITS
+from tx_edits import EDITS as TX_EDITS
 
 SOURCE_COMMIT = "e42fad6"
 SOURCE_SHA256 = "6e7da741e12dd69593e070ccba6804025fcc736c9e5883621f6529f47e69a990"
@@ -21,8 +23,13 @@ VERSION, DATE = "v1.0.2", "2026-12-22"
 FIRMWARE_COMMIT = "4a40f0217adb1263dba4e9cfc1c70bddffa309a8"
 OLD_FIRMWARE = {"48ca2a1c7e9ef856cbda028bcc13ecb23a9e033138df227d0bbefac6e1ea91b2": "UV-21R Radio Mod v1.0.1, which transmits without voice"}
 PICTURES = {"sunset-tower": "Sunset tower", "carrier": "Carrier", "radar": "Radar", "night-pass": "Night pass", "beacon": "Beacon",
-            "city-lights": "City lights", "aurora": "Aurora", "ground-station": "Ground station", "terminal": "Terminal", "operator": "Operator"}
-ANIMATIONS = {"liftoff": "Liftoff", "campfire": "Campfire", "visitors": "Visitors", "lighthouse": "Lighthouse"}
+            "city-lights": "City lights", "aurora": "Aurora", "ground-station": "Ground station", "terminal": "Terminal", "operator": "Operator",
+            "handheld": "Handheld", "sky-island": "Sky island", "vacuum-tubes": "Vacuum tubes", "dish-array": "Dish array",
+            "rover": "Rover", "table-radio": "Table radio", "meadow": "Meadow", "aquarium": "Aquarium", "eco-city": "Eco city", "arcade-cabinet": "Arcade cabinet",
+            "submarine": "Submarine", "lava-lamps": "Lava lamps"}
+ANIMATIONS = {"liftoff": "Liftoff", "campfire": "Campfire", "visitors": "Visitors", "lighthouse": "Lighthouse", "blocks": "Blocks",
+              "night-drive": "Night drive", "orbit": "Orbit", "power-on": "Power on", "strike": "Strike", "aero": "Aero",
+              "turkey": "Turkey", "pipes": "Pipes", "dolphin": "Dolphin", "warp": "Warp"}
 APPS = ["settings", "text", "chan mgr", "search qt scan", "radio watch", "satellite rx", "arcade", "puzzles", "fm"]
 
 root = Path(__file__).resolve().parent.parent
@@ -44,6 +51,8 @@ sha = hashlib.sha256(raw).hexdigest()
 apps = [(root / "apps" / f"{name}.app").read_bytes() for name in APPS]
 b64 = [base64.b64encode(app).decode("ascii") for app in apps]
 
+for old, new in THEME_EDITS + TX_EDITS:
+    swap(old, new)
 swap("<title>Radio Mod CPS</title>", "<title>UV-21R Radio Mod CPS</title>")
 
 # The nine apps, in place of SETTINGS alone.
