@@ -199,6 +199,12 @@ together with a picture.
 
 ![More 3D startup animations: Turkey, Pipes, Dolphin and Warp](docs/screenshots/animations-3d-2.gif)
 
+![Modern and arty startup animations: Silk, Liquid, Ripple, Letters, Mobile, Tiles, Crane, One line, Hologram, Ink and Kaleidoscope](docs/screenshots/animations-3d-3.gif)
+
+![Art startup animations: Paper sea, Starry, Boogie, Op art, Cut outs, Koi, Threads, Bloom and Stairs](docs/screenshots/animations-3d-4.gif)
+
+![Art startup animations: Fuji, Pop art, Zen, Jellyfish, Golden tree, Deco, Circles, Lanterns, Whale and Soft clock](docs/screenshots/animations-3d-5.gif)
+
 ### Lists and passes
 
 RADIO WATCH's lists and SATELLITE RX's passes come from the CPS, and it doesn't have those two pages for the UV-21R
