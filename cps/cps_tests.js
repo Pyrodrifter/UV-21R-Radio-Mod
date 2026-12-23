@@ -117,3 +117,45 @@ test("the band lock can be set, and unlocked is every calibrated band but airban
   settingEdits.bandlock = 5; assert.ok(on("446.100") && !on("146.520"));
   assert.equal(applySettingEdits(new Uint8Array(168), { bandlock: 9 })[29], 9);
 `));
+test("the UI choices are this radio's firmware files, and a damaged one is refused", async () => {
+  await run(`
+    radioChoice = "uv21r";
+    const choices = uiChoices();
+    assert.deepEqual(choices.map(ui => ui.id), ["current", "clean", "rounded", "original", "yetifeng", "kestrel"]);
+    for (const ui of choices) {
+      assert.ok(sameBytes(fromBase64(ui.b64), file("firmware/UV-21R_UI_" + ui.id.toUpperCase() + ".BF")), ui.name);
+      await chooseUi(ui.id);
+      assert.equal(firmwareChoice.sha, ui.sha256); assert.equal(firmwareChoice.madeFor, "uv21r", ui.name + " is in the list of known firmware");
+      assert.equal($("fwReady").checked, false);
+    }
+    assert.equal(new Set(choices.map(ui => ui.sha256)).size, 6);
+    for (const id of ["ar5rm", "uv5rm", "plus", "uv25"]) {
+      radioChoice = id; assert.ok(!has("uiChoices")); await assert.rejects(chooseUi("clean"), /UV-21R/);
+      await assert.rejects(chooseFirmware(fromBase64(choices[1].b64), "x.BF"), /made for the UV-21R/);
+    }
+  `);
+  await run(`
+    radioChoice = "uv21r";
+    sha256Hex = async () => "0".repeat(64);
+    await assert.rejects(chooseUi("original"), /damaged/); assert.equal(firmwareChoice, null);
+  `);
+});
+test("a UI is shown in any theme, and its colors go to theme place 1", () => run(`
+  radioChoice = "uv21r";
+  const word = (record, key) => { const i = THEME_KEYS.indexOf(key) * 2; return record[i] | record[i + 1] << 8; };
+  for (const ui of uiChoices()) for (const { name, colors } of THEME_LIBRARY) {
+    const record = themeRecord({ name, colors });
+    for (const page of Object.keys(UI_PAGES)) {
+      const pixels = uiPixels(ui.shots, page, record), shown = key => pixels.includes(word(record, key)), where = ui.name + " " + page + " in " + name;
+      assert.equal(ui.shots.pages[page] && pixels.length, 128 * 160, where);
+      // Yetifeng's menu rows are a mix of two of the theme's colors and its large digits all accent, and Original's selected row has no accent.
+      assert.ok(page === "menu" ? shown("text") || shown("accent") : shown("accent") && (page === "vfo" || shown("text")), where);
+    }
+  }
+  renderAppearance = () => {}; $("bootSound").value = "";
+  const own = uiChoices().find(ui => ui.id === "kestrel");
+  useUiColors(own);
+  assert.equal(themeName(themePicks[0]), "KESTREL");
+  assert.deepEqual(pendingAppearance(), ["Themes", "Theme in use"]);
+  appearance = { themes: null }; assert.throws(() => useUiColors(own), /Flash the UI first/);
+`));

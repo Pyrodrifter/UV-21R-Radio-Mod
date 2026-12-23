@@ -46,6 +46,23 @@ If yours says anything else, **don't flash it**. The "UV-21R V2" with an RDA1846
 <br><sub>Transmitting, the mode menu, scanning, and typing a frequency</sub>
 </div>
 
+### UIs
+
+<div align="center">
+<img src="docs/screenshots/ui/colors.png" width="800" alt="The Current, Clean, Rounded, Original, Yetifeng and Kestrel home screens in five themes">
+</div>
+
+**Apps & firmware** in the CPS has six UIs to flash: Current, Clean, Rounded, Original, Yetifeng and Kestrel, from left
+to right above. Current, Clean and Rounded are this project's. The others were redrawn for the UV-21R from other projects:
+
+- **Original**, by [jakegarrett13-afk](https://github.com/jakegarrett13-afk/UV-5RM-Radio-Mod)
+- **Yetifeng**, by [bryceroyal](https://github.com/bryceroyal/Yetifeng5RM) (GPL-3.0)
+- **Kestrel**, by [polystirenman](https://github.com/polystirenman/UV-5RM-Kestrel) (GPL-3.0)
+
+They are the same firmware apart from the screens, and every theme works on all of them. All six have two keys that v1.0.3
+doesn't: hold **7** for dual watch and hold **9** for screen brightness. Features that only exist in the other projects' own firmware are not included. **Never flash those projects' own files on a UV-21R.** The five other UIs
+have been checked in the emulator, not yet on a radio.
+
 ### Themes
 
 <div align="center">
@@ -101,6 +118,9 @@ If yours says anything else, **don't flash it**. The "UV-21R V2" with an RDA1846
 | **OK** (centre) | The same as MENU |
 | **VFO/MR** | Switches between frequency and channel mode |
 | **A/B** | Switches between the two sides |
+| Hold **7** | Turn dual watch on or off (the UI files, not v1.0.3) |
+| Hold **8** | Change the power level: Low, Mid or High |
+| Hold **9** | Change the screen brightness: full, half, quarter, then an eighth. The radio remembers it (the UI files, not v1.0.3). |
 | **Top side key** | Your choice in `SETTINGS` → `KEYS` |
 | **Middle side key** | Mode menu (BAND) |
 | **Bottom side key** | A/B. **Hold** for VFO/MR, also inside apps |
@@ -242,6 +262,7 @@ and UV-5RM builds byte for byte the same. The last argument is a folder of Baofe
 checks itself against. The firmware builds to the same bytes from any folder. Some apps don't, because the folder's
 path changes the order of their code.
 
+- [UI builder](tools/build_uis.py): makes the firmware and pictures for every UI.
 - [Screen emulator](tools/emulator/README.md): run the screens and apps on a PC.
 - [Hardware notes](docs/HARDWARE.md): the pin map and how it was found.
 - [CPS builder](cps/build_cps.py): makes `UV-21R_CPS.html` from the

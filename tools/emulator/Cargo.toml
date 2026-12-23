@@ -16,6 +16,12 @@ default = ["ar5rm-nrf"]
 ar5rm-nrf = []
 # The UV-21R: the AR-5RM firmware on a portrait 128x160 screen.
 uv21r-nrf = ["ar5rm-nrf"]
+# The firmware's other UIs, as in its own Cargo.toml.
+ui-original = []
+ui-rounded = []
+ui-clean = []
+ui-yetifeng = []
+ui-kestrel = []
 
 [dependencies]
 bf5rh-abi = { path = "../../firmware-source/abi" }
