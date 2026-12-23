@@ -14,7 +14,7 @@ What has run on a real radio, and what hasn't.
 | **Simulated radios only** | The CPS's **Back up factory radio** button |
 | **Not tested** | **Flashing a radio with factory firmware from the CPS.** The CPS has flashed a UV-21R that already ran this firmware. The first flash, over the factory firmware, was done with the command-line tool. Both send the same data to the radio's bootloader |
 | **Not tested** | **The low-battery limit.** Below about 6.0 V the radio shows `TX PROHIBITED` instead of transmitting, by the same rule as Baofeng's UV-K6 firmware. It hasn't been tried with a flat battery |
-| **Simulated only** | The apps marked 🧪 in the README, and the CPS's **Text messages**, **Scan lists**, **Satellite passes** and **SSTV picture** pages for the UV-21R |
+| **Simulated only** | The apps marked 🧪 in [the app list](APPS.md), and the CPS's **Text messages**, **Scan lists**, **Satellite passes** and **SSTV picture** pages for the UV-21R |
 | **Checked on the radio** | Duplex's home screen and keys, before it got menus of its own |
 | **Simulated only** | The four color schemes of each UI. Every one was drawn by the firmware's own code on a PC |
 | **Started on the radio** | Quartz with its own menus: it starts, and channels and apps read back unchanged |
