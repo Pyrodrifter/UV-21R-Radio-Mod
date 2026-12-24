@@ -8,16 +8,14 @@
 
 | Key | What it does |
 |---|---|
-| **OK** (centre) | Mode menu, to choose a band or service. In menus and apps it's OK\* |
+| **OK** (centre) | Mode menu, to choose a band or service. In menus and apps it's OK |
 | **VFO/MR** and **A/B** | Frequency or channels, and switch sides |
-| Hold **7** | Dual watch on or off\* |
+| Hold **7** | Dual watch on or off |
 | Hold **8** | Power: Low, Mid or High |
-| Hold **9** | Screen brightness\* |
+| Hold **9** | Screen brightness |
 | **Top side key** | Your choice in `SETTINGS` → `KEYS` |
 | **Middle side key** | Mode menu |
 | **Bottom side key** | A/B. **Hold** for VFO/MR, also inside apps |
-
-\* In the UI files. In v1.0.3, OK is always the same as MENU, and holding 7 or 9 does nothing special.
 
 Hold PTT for a moment: a press shorter than 0.04 s is ignored.
 
@@ -29,6 +27,12 @@ Unplug the cable first, and always have an antenna or a dummy load fitted. The b
 - **Stricter band lock:** `SETTINGS` → `SYSTEM` → `FLOCK`, or **Transmit bands** in the CPS.
 - **`TX PROHIBITED`?** Set `TXINH` to `OFF` in SETTINGS. Up to v1.0.2 it goes back to `ON` at every start. If it still says so, the frequency is outside the limits above or the battery is low.
 - **Phone tones when you press PTT?** Turn off `ANI-TX` in SETTINGS.
+
+## Listening to the airband
+
+Drawing the screen can be heard as small pops in an AM station. So while one plays, the screen stands still: the signal
+meter keeps its last reading, and the RX sign stays lit. Press any key, and it updates for about 3 seconds. Apps still draw while they
+are open, so listen from the home screen for the cleanest sound.
 
 ## Changing channels and settings
 

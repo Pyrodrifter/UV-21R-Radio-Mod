@@ -34,7 +34,7 @@ python tools/bootloader_probe.py COM7
 ## Flash the firmware
 
 ```
-python tools/flash_bf.py firmware/UV-21R_NRF_v1.0.3.BF COM7 0fda0d6da593f7ae
+python tools/flash_bf.py firmware/UV-21R_NRF_v1.1.1.BF COM7 3bfafcc205ca9912
 ```
 
 ## Install the apps

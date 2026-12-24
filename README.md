@@ -95,12 +95,12 @@ have only run on a PC so far.
 
 | Key | What it does |
 |---|---|
-| **OK** (centre) | Mode menu, to choose a band or service\* |
+| **OK** (centre) | Mode menu, to choose a band or service |
 | **VFO/MR** and **A/B** | Frequency or channels, and switch sides |
-| Hold **7**, **8** or **9** | Dual watch\*, power, screen brightness\* |
+| Hold **7**, **8** or **9** | Dual watch, power, screen brightness |
 | **Side keys** | Top: your choice. Middle: mode menu. Bottom: A/B |
 
-\* In the UI files, not in the standard v1.0.3 firmware. More in [Using the radio](docs/USING.md).
+More in [Using the radio](docs/USING.md).
 
 ## Transmit limits
 

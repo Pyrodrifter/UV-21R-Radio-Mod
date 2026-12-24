@@ -29,8 +29,8 @@ HERE = ROOT / "tools"
 SOURCE = ROOT / "firmware-source"
 OUT = ROOT / "firmware"
 DOCS = ROOT / "docs/screenshots/ui"
-# The current UI: v1.0.3 with the hold 7 and hold 9 keys, and the centre key for the mode menu.
-CURRENT = "8d25ad9963d602050bfa219907a1c643a263ef7caa6eb374262e5b0759b9e399"
+# The current UI as it runs on a real radio: v1.1.1, the same file as the standard firmware.
+CURRENT = "3bfafcc205ca9912b0892c855bf3aef1eab3c6da4708b4f3af69028e6d95f2d5"
 W, H = 128, 160
 FLAGS = "-C link-arg=-Tlink.x -C link-arg=--icf=all -C llvm-args=-enable-machine-outliner=always"
 KEYS = ["bg", "card", "card_hi", "line", "text", "dim", "accent", "ok", "warn", "alert"]

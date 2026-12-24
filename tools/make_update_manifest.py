@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 APPS = "apps"
-FIRMWARE = "firmware/UV-21R_NRF_v1.0.3.BF"      # the newest one
+FIRMWARE = "firmware/UV-21R_NRF_v1.1.1.BF"      # the newest one
 THEME_KEYS = ["bg", "card", "card_hi", "line", "text", "dim", "accent", "ok", "warn", "alert"]
 # The CPS refuses larger files.
 MAX_FIRMWARE, MAX_APP = 61456, 32768

@@ -9,6 +9,8 @@ What has run on a real radio, and what hasn't.
 | **Checked on the radio** | FM, VHF and UHF receive, airband AM, FM broadcast, transmit with voice on VHF and UHF, every key, the light, the red and green LEDs, switching off, and saving settings and channels |
 | **Checked on the radio** | The CPS: reading and writing channels, settings, themes, the startup picture, a startup animation and an app, each read back and compared, and flashing the firmware |
 | **Checked on the radio** | Reticle, Glacier, Pebble, Original, Yetifeng and Kestrel, each flashed in turn: the screens, the centre key and the hold keys work, and channels, settings and apps read back intact |
+| **Checked on the radio, in v1.1.1** | The standard firmware, which is Reticle: receive and transmit work, and channels, settings and apps stayed the same |
+| **Simulated only, in v1.1.1** | The other 29 UIs, the faster scanning and dual watch, and the longer battery save. The figures for them come from the simulator |
 | **With PTT, into a dummy load** | The airband block, in v1.0.3: the radio refuses to transmit on 136-137 and 225-260 MHz, and an SDR saw nothing there. The check in the finished firmware was also run on 480,000 frequencies from 0 to 1,200 MHz |
 | **Not measured** | **Transmit power.** Low, Mid and High use the radio's own factory calibration and Baofeng's drive settings, but nobody has put a power meter on it. Only Low has been listened to |
 | **Simulated radios only** | The CPS's **Back up factory radio** button |

@@ -17,8 +17,8 @@ from left to right. Reticle, Glacier and Pebble are this project's. The others w
 - **Yetifeng**, by [bryceroyal](https://github.com/bryceroyal/Yetifeng5RM) (GPL-3.0)
 - **Kestrel**, by [polystirenman](https://github.com/polystirenman/UV-5RM-Kestrel) (GPL-3.0)
 
-They are the same firmware apart from the screens, and every theme works on all of them. All 30 have three key
-functions that v1.0.3 doesn't: the centre key opens the mode menu, hold **7** is dual watch and hold **9** is screen brightness. Features that only exist in the other projects' own firmware are not included. **Never flash those projects' own files on a UV-21R.** These six run on a real UV-21R.
+They are the same firmware apart from the screens, and every theme works on all of them. In all of
+them, the centre key opens the mode menu, hold **7** is dual watch and hold **9** is screen brightness. Features that only exist in the other projects' own firmware are not included. **Never flash those projects' own files on a UV-21R.** These six have run on a real UV-21R, Reticle also in v1.1.1.
 
 ### Twenty-four new ones
 
