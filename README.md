@@ -83,8 +83,8 @@ If flashing stops partway, repeat steps 4 and 5. Updating works the same way, an
 </tr>
 </table>
 
-There's also FM radio, tone search, weather channels, SSTV, Morse, a toolbox and 15 games in all. The newest nine apps
-have only run on a PC so far.
+There's also FM radio, tone search, weather channels, SSTV, Morse, FT8, APRS, GPS, control from a computer, a toolbox and 15
+games in all. The newest twelve apps have only run on a PC so far.
 
 **[See every app and game](docs/APPS.md)**
 

@@ -2,7 +2,7 @@
 
 [Back to the README](../README.md)
 
-All 18 apps. The radio holds nine at a time, so choose yours in the CPS.
+All 21 apps. The radio holds nine at a time, so choose yours in the CPS.
 
 <table>
 <tr>
@@ -35,6 +35,11 @@ All 18 apps. The radio holds nine at a time, so choose yours in the CPS.
 <td align="center" valign="top" width="33%"><img src="screenshots/apps/activity-log.png" width="150" alt="The ACTIVITY LOG app"><br><b>ACTIVITY LOG</b> 🧪<br>How often a frequency is used, and when</td>
 <td align="center" valign="top" width="33%"><img src="screenshots/apps/morse.png" width="150" alt="The MORSE app"><br><b>MORSE</b> 🧪<br>Silent practice, and a fox beacon that transmits</td>
 </tr>
+<tr>
+<td align="center" valign="top" width="33%"><img src="screenshots/apps/signal.png" width="150" alt="The SIGNAL app"><br><b>SIGNAL</b> 🧪<br>Bass, treble and hiss filters, airband gain, microphone level and power trim</td>
+<td align="center" valign="top" width="33%"><img src="screenshots/apps/digital.png" width="150" alt="The DIGITAL app"><br><b>DIGITAL</b> 🧪<br>Send FT8, WSPR, RTTY, text on a waterfall and APRS, as sound over FM. Needs a ham license</td>
+<td align="center" valign="top" width="33%"><img src="screenshots/apps/serial.png" width="150" alt="The SERIAL app"><br><b>SERIAL</b> 🧪<br>Control the radio from a computer, or connect a GPS. Needs a ham license to send by APRS</td>
+</tr>
 </table>
 
 🧪 New. These have only run on a PC so far, not on a radio.
@@ -44,6 +49,24 @@ All 18 apps. The radio holds nine at a time, so choose yours in the CPS.
 > [!CAUTION]
 > **Never install apps made for the UV-5RM or AR-5RM.** They are laid out for another screen, and some drive the RF
 > chip on pins that are keypad lines here.
+
+## SIGNAL, DIGITAL and SERIAL
+
+New, and **not yet tried on a radio**. They passed on simulated radios, with WSJT-X decoding DIGITAL's FT8 and WSPR and
+Hamlib talking to PC CONTROL. SIGNAL and SERIAL need firmware v1.1.1 or newer.
+
+- **SIGNAL:** you hear a change at once, and **Menu** saves it for the whole radio. PTT transmits at Low power, so someone
+  else can judge your sound. Power trim above 0 goes past the factory calibration: check it into a dummy load first.
+- **DIGITAL:** type your call sign, grid and message first. It sends at Low power, on the US 2 m, 1.25 m and 70 cm ham
+  bands only, and only after you press **Menu** twice. FT8 and WSPR here are sound over FM, not the usual SSB. Set the
+  radio's clock with **0** at an even minute. FT8 TEXT has no room for a call sign, so identify another way.
+- **SERIAL, PC CONTROL:** the radio answers as a Kenwood TS-480 at 115200 baud. To test it: `rigctl -m 2028 -r COM7 -s
+  115200 f`, with your own port. The computer can only transmit after you press **Menu** on the radio.
+- **SERIAL, GPS:** shows position, speed, height and grid from an NMEA receiver, keeps the position for the other apps, and
+  can send it by APRS. Everyone can see an APRS position on public maps.
+
+A GPS or microcontroller without power can hold the radio's transmit line down, because it shares a pin with the cable's
+data. Power it before you plug it in, and take it out before you switch it off.
 
 ## Lists and passes
 
