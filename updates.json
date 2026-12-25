@@ -1,13 +1,13 @@
 {
   "format": "uv-21r-updates-v1",
-  "version": "1.1.0",
-  "date": "2026-12-23",
-  "notes": "24 more UIs with menus of their own, four color schemes for each of the 30 UIs, and nine more apps. The standard firmware is the same as in v1.0.3.",
+  "version": "1.1.1",
+  "date": "2026-12-24",
+  "notes": "Cleaner airband audio and faster scanning, in the standard firmware and all 30 UIs. SSTV and MORSE now transmit on Low power, as they say.",
   "firmware": {
-    "name": "UV-21R Radio Mod v1.0.3",
-    "path": "firmware/UV-21R_NRF_v1.0.3.BF",
-    "size": 60596,
-    "sha256": "0fda0d6da593f7aeb26a50851ec555a0993092681af89239056ed7cf7233f2ca"
+    "name": "UV-21R Radio Mod v1.1.1",
+    "path": "firmware/UV-21R_NRF_v1.1.1.BF",
+    "size": 60948,
+    "sha256": "3bfafcc205ca9912b0892c855bf3aef1eab3c6da4708b4f3af69028e6d95f2d5"
   },
   "apps": [
     {
@@ -56,7 +56,7 @@
       "name": "MORSE",
       "path": "apps/morse.app",
       "size": 10920,
-      "sha256": "8c7111d89fef1028adc3c66ce3188bdc16c80eaf2dfcb91fa75eb9120ef3692c"
+      "sha256": "f61bb522468f0df8cba47c1803a42113821ed51243e5868a75f38a6d85ecba46"
     },
     {
       "name": "PUZZLES",
@@ -68,7 +68,7 @@
       "name": "RADIO WATCH",
       "path": "apps/radio watch.app",
       "size": 4796,
-      "sha256": "11ed8bb46e11e5ad558e869a17fadabecd2e2313965fc6ff22965d9569bcfa00"
+      "sha256": "4f157ba04952e7b45a4cb4f71e9a026b6ff3b8dd540b1519c4ba726bf160dc37"
     },
     {
       "name": "SATELLITE RX",
@@ -92,13 +92,13 @@
       "name": "SIGNAL GRAPH",
       "path": "apps/signal graph.app",
       "size": 2448,
-      "sha256": "25bc9bd8858f85650851f33ada8b4c8da2d44f279931e65ca1df3e94c09ed7b4"
+      "sha256": "bd767a74d82b4f6ec8f62148c1bccacf7d1017acb246e98f34e5ed0cc8ac07bb"
     },
     {
       "name": "SSTV",
       "path": "apps/sstv.app",
-      "size": 6124,
-      "sha256": "9ff098288e073abcee81011e9aeabb53578ecd2082416fa19c85b3dc42da8b6c"
+      "size": 6136,
+      "sha256": "e9c87a1aa9f18c52370248aaa97ebe381877e18081b57a43915daa8cb08cf1a2"
     },
     {
       "name": "TEXT",
