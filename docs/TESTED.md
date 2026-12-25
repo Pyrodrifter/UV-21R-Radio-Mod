@@ -21,4 +21,5 @@ What has run on a real radio, and what hasn't.
 | **Simulated only** | The four color schemes of each UI. Every one was drawn by the firmware's own code on a PC |
 | **Started on the radio** | Quartz with its own menus: it starts, and channels and apps read back unchanged |
 | **Simulated only** | The other 22 newer UIs: Whisper, Beacon, Cockpit, Halo, Rescue, Starship, Dotboard, Mochi, Nixie, Stencil, Topo, Terminal, Poster, Metro, Blueprint, Carousel, Quest, Boarding, Outrun, Comic, Cassette and Dusk. Also Duplex's new menus, and the small layout fixes made in Glacier, Pebble, Yetifeng and Kestrel after they ran on the radio |
-| **Not tested** | TEXT, RADIO WATCH, SATELLITE RX, SSTV and MORSE on the air |
+| **Not tested** | TEXT, RADIO WATCH, SATELLITE RX, SSTV, MORSE, SIGNAL, DIGITAL and SERIAL on the air |
+| **Simulated only, not released yet** | Fixes in the source since v1.1.1: PTT after a visit to an airband channel, the other side's frequency overwritten when saving, busy lock with dual watch, apps sending on a receive-only channel, scanning through 560-740 MHz, the clock during long tasks, and leftovers on the Boarding screen |
