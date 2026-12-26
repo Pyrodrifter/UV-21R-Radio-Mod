@@ -36,10 +36,10 @@ are open, so listen from the home screen for the cleanest sound.
 
 ## Changing channels and settings
 
-CHIRP no longer works with the radio after flashing. The [CPS](../UV-21R_CPS.html) takes its place.
+CHIRP no longer works with the radio after flashing. The [CPS](https://github.com/Pyrodrifter/Radio-Mod-CPS) takes its place.
 
 ![The CPS with the nine apps chosen](screenshots/cps.png)
 
-1. Open the file you downloaded in the [install steps](../README.md#install).
-2. Turn the radio on, plug in the cable, choose **Read radio** and pick the cable's port.
+1. Open [BaoForge](https://github.com/Pyrodrifter/Radio-Mod-CPS/releases/latest/download/BaoForge.html) and choose **UV-21R NRF** at the top.
+2. Turn the radio on, plug in the cable, select **Read radio** and pick the cable's port.
 3. Make your changes and write them. It saves a backup of the radio first.

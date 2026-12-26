@@ -2,10 +2,11 @@
 
   python tools/build_uis.py [--work C:/t/u21]
 
-Writes firmware/UV-21R_UI_<NAME>.BF, cps/ui_shots.json for build_cps.py, and pictures in
+Writes firmware/UV-21R_UI_<NAME>.BF, cps/ui_shots.json for BaoForge, and pictures in
 docs/screenshots/ui. The current UI has to come out as CURRENT, the build that runs on a radio;
 the others are the same firmware with other files from src/ui/looks.
-Needs Rust 1.99.1, Python's Pillow, and a short --work path on Windows.
+Needs Rust 1.99.1, Python's Pillow, a short --work path on Windows, and BaoForge.html from
+https://github.com/Pyrodrifter/Radio-Mod-CPS. Set BAOFORGE to it if that project isn't next to this one.
 """
 import argparse
 import base64
@@ -28,6 +29,8 @@ ROOT = Path(__file__).resolve().parent.parent
 HERE = ROOT / "tools"
 SOURCE = ROOT / "firmware-source"
 OUT = ROOT / "firmware"
+# The CPS, for its themes. By default from a checkout next to this one.
+BAOFORGE = Path(os.environ.get("BAOFORGE") or ROOT.parent / "Radio-Mod-CPS/BaoForge.html")
 DOCS = ROOT / "docs/screenshots/ui"
 # The current UI as it runs on a real radio: v1.1.1, the same file as the standard firmware.
 CURRENT = "3bfafcc205ca9912b0892c855bf3aef1eab3c6da4708b4f3af69028e6d95f2d5"
@@ -77,7 +80,7 @@ def blend(a, b, k):
 
 def theme_library():
     """The CPS's own themes, as RGB565."""
-    page = (ROOT / "UV-21R_CPS.html").read_text(encoding="utf-8")
+    page = BAOFORGE.read_text(encoding="utf-8")
     page = page.split("const THEME_LIBRARY = [")[1].split("\n];")[0]
     signals = {"ok": (92, 200, 96), "warn": (240, 180, 48), "alert": (232, 72, 56)}
     themes = {}

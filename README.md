@@ -49,16 +49,17 @@
 
 ## Install
 
-You need a Baofeng programming cable and a PC with Chrome or Edge. You can start from the factory firmware.
+You need a Baofeng programming cable and a PC. Everything is done with **BaoForge**, one program for all these radios. It
+includes this firmware, all 30 UIs and the apps, and you can start from the factory firmware.
 
-1. **Get the CPS:** open [UV-21R_CPS.html](UV-21R_CPS.html), select **Download raw file** at the top right, then open the file.
-2. **Back up:** on factory firmware, turn the radio on normally, open **Apps & firmware** and select **Back up factory radio**. It saves the channels, not the firmware.
-3. **Choose a look:** select **Use this UI** under the one you like.
-4. **Flash mode:** plug in the cable. Take the battery out for 10 seconds and put it back. Hold **both side keys below PTT** and turn the radio on. The screen stays dark and the light comes on.
-5. **Flash:** tick the box, select **Flash firmware** and choose the cable's port. Don't touch the radio until it's done.
-6. **Add the apps:** on the home screen, select **Read slots**, then **Standard nine**, then **Write apps**.
+1. **Get it:** [download BaoForge](https://github.com/Pyrodrifter/Radio-Mod-CPS/releases/latest/download/BaoForge.html) and open it in Chrome or Edge, or get the [Windows app](https://github.com/Pyrodrifter/Radio-Mod-CPS/releases/latest).
+2. **Choose UV-21R NRF** at the top.
+3. **Follow the [setup steps](https://github.com/Pyrodrifter/Radio-Mod-CPS#set-up-your-radio):** back up, choose a look, flash and add the apps.
 
-If flashing stops partway, repeat steps 4 and 5. Updating works the same way, and your channels, settings, messages and scores stay.
+**Flash mode on this radio:** plug in the cable. Take the battery out for 10 seconds and put it back. Hold **both side keys
+below PTT** and turn the radio on. The screen stays dark and the light comes on.
+
+Updating works the same way, and your channels, settings, messages and scores stay.
 
 > [!IMPORTANT]
 > **Unplug the cable before you transmit**, and always have an antenna or a dummy load fitted.
@@ -67,7 +68,7 @@ If flashing stops partway, repeat steps 4 and 5. Updating works the same way, an
 <summary><b>What has been tried on a real radio</b></summary>
 <br>
 
-- **Flashing from the CPS:** on a UV-21R that already ran this firmware. Over the factory firmware, only the [command-line tool](docs/INSTALL.md) has been used so far. Both send the same data.
+- **Flashing from BaoForge:** on a UV-21R that already ran this firmware. Over the factory firmware, only the [command-line tool](docs/INSTALL.md) has been used so far. Both send the same data.
 - **Back up factory radio:** only on simulated radios. If it fails, use [one Python command](docs/INSTALL.md#back-up-a-factory-radio).
 
 </details>
@@ -132,7 +133,7 @@ Does it say `TX PROHIBITED`? See [Transmitting](docs/USING.md#transmitting).
 
 [Using it](docs/USING.md) · [Apps and games](docs/APPS.md) · [Looks](docs/LOOKS.md) · [What has been tested](docs/TESTED.md) · [Command-line install](docs/INSTALL.md) · [Building from source](docs/BUILDING.md) · [Hardware notes](docs/HARDWARE.md)
 
-The CPS is called [BaoForge](https://github.com/Pyrodrifter/Radio-Mod-CPS). It works with other radios too, and there's a Windows app.
+The CPS is called [BaoForge](https://github.com/Pyrodrifter/Radio-Mod-CPS). It [works with other radios too](https://github.com/Pyrodrifter/Radio-Mod-CPS#radios), and there's a Windows app.
 
 ## Credits and license
 
