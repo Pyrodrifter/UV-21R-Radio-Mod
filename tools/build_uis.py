@@ -3,7 +3,7 @@
   python tools/build_uis.py [--work C:/t/u21]
 
 Writes firmware/UV-21R_UI_<NAME>.BF, cps/ui_shots.json for BaoForge, and pictures in
-docs/screenshots/ui. The current UI has to come out as CURRENT, the build that runs on a radio;
+docs/screenshots/ui. The current UI has to come out as CURRENT, the build that was checked;
 the others are the same firmware with other files from src/ui/looks.
 Needs Rust 1.99.1, Python's Pillow, a short --work path on Windows, and BaoForge.html from
 https://github.com/Pyrodrifter/Radio-Mod-CPS. Set BAOFORGE to it if that project isn't next to this one.
@@ -32,8 +32,9 @@ OUT = ROOT / "firmware"
 # The CPS, for its themes. By default from a checkout next to this one.
 BAOFORGE = Path(os.environ.get("BAOFORGE") or ROOT.parent / "Radio-Mod-CPS/BaoForge.html")
 DOCS = ROOT / "docs/screenshots/ui"
-# The current UI as it runs on a real radio since December 28, 2026.
-CURRENT = "ca06e49f94bf5d56b52022ae50cc72db12a86552d7f65eb74868e42bfe5098c6"
+# The current UI as checked in the simulator on December 28, 2026. The one on a real radio since that day
+# (ca06e49f) is the same without the faster squelch.
+CURRENT = "49a100d6519f0268a0abbdee079dc716f6f92ea551e2e4b96de6193dc8edfd42"
 W, H = 128, 160
 FLAGS = "-C link-arg=-Tlink.x -C link-arg=--icf=all -C llvm-args=-enable-machine-outliner=always"
 KEYS = ["bg", "card", "card_hi", "line", "text", "dim", "accent", "ok", "warn", "alert"]
