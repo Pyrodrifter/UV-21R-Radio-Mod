@@ -32,8 +32,8 @@ OUT = ROOT / "firmware"
 # The CPS, for its themes. By default from a checkout next to this one.
 BAOFORGE = Path(os.environ.get("BAOFORGE") or ROOT.parent / "Radio-Mod-CPS/BaoForge.html")
 DOCS = ROOT / "docs/screenshots/ui"
-# The current UI as it runs on a real radio: v1.1.1, the same file as the standard firmware.
-CURRENT = "3bfafcc205ca9912b0892c855bf3aef1eab3c6da4708b4f3af69028e6d95f2d5"
+# The current UI as it runs on a real radio since December 28, 2026.
+CURRENT = "ca06e49f94bf5d56b52022ae50cc72db12a86552d7f65eb74868e42bfe5098c6"
 W, H = 128, 160
 FLAGS = "-C link-arg=-Tlink.x -C link-arg=--icf=all -C llvm-args=-enable-machine-outliner=always"
 KEYS = ["bg", "card", "card_hi", "line", "text", "dim", "accent", "ok", "warn", "alert"]
@@ -47,8 +47,8 @@ OWN = {"current": "NIGHT OPS", "clean": "CLEAN BLUE", "rounded": "CLASSIC RED", 
        "nixie": "NIXIE", "stencil": "STENCIL", "topo": "TOPO", "duplex": "DUPLEX", "terminal": "TERMINAL",
        "poster": "POSTER", "metro": "METRO", "blueprint": "BLUEPRINT",
        "quartz": "QUARTZ", "carousel": "CAROUSEL", "quest": "QUEST", "boarding": "BOARDING", "outrun": "OUTRUN", "comic": "COMIC", "cassette": "CASSETTE", "dusk": "DUSK"}
-# The home screens in src/ui/looks/faces. Their letters have smooth edges, so they use many more mixes (see `smooth`).
-FACES = [*OWN][6:]
+# The home screens in src/ui/looks/faces, Pebble's too. Their letters have smooth edges, so they use many more mixes (see `smooth`).
+FACES = ["rounded", *[*OWN][6:]]
 
 
 def pack(rgb):
