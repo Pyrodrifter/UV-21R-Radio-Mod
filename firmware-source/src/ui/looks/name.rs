@@ -2,8 +2,7 @@
 //! largest thing: as wide as fits, and on two lines if it is long.
 
 use super::list::fill;
-use embedded_graphics::image::GetPixel;
-use embedded_graphics::mono_font::MonoFont;
+use crate::ui::fonts::MonoFont;
 use embedded_graphics::pixelcolor::{BinaryColor, Rgb565};
 use embedded_graphics::prelude::*;
 
@@ -18,13 +17,10 @@ where
     // The rows capitals fill: 1 to 7 in 6x10, 3 to 13 in 9x18, 0 to 13 in digits of 15.
     let middle = font.baseline as i32 + 1 + match h { 10 => 1, 18 => 3, _ => 0 };
     let top = mid - middle * sy / 4;
-    let columns = font.image.size().width as i32 / w;
-    for c in s.chars() {
-        let glyph = font.glyph_mapping.index(c) as i32;
-        let corner = Point::new(glyph % columns * w, glyph / columns * h);
+    for c in s.bytes() {
         for at in 0..w * h {
             let (px, py) = (at % w, at / w);
-            if font.image.pixel(corner + Point::new(px, py)) == Some(BinaryColor::On) {
+            if font.lit(c, px, py) {
                 let (l, t) = (px * sx / 2, py * sy / 2);
                 fill(lcd, x + l, top + t, (px + 1) * sx / 2 - l + bold, (py + 1) * sy / 2 - t, color);
             }

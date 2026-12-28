@@ -6,13 +6,13 @@ use bf5rh_abi::{
     ARENA_SIZE, BUILD_HASH, HANDOFF_SIZE, MAGIC,
 };
 use cortex_m::peripheral::{SCB, SYST};
-use embedded_graphics::mono_font::ascii::FONT_5X8;
+use crate::ui::fonts::FONT_5X8;
 use crate::ui::fonts::FONT_6X10;
-use embedded_graphics::mono_font::{MonoFont, MonoTextStyleBuilder};
+use crate::ui::fonts::{MonoFont, MonoTextStyle};
 use embedded_graphics::pixelcolor::{raw::RawU16, Rgb565};
 use embedded_graphics::prelude::*;
 use embedded_graphics::primitives::{Circle, Line, PrimitiveStyle, Rectangle};
-use embedded_graphics::text::Text;
+use crate::ui::fonts::Text;
 
 use super::convert::{
     modulation_from_raw, power_from_raw, power_to_raw, subaudio_from_code,
@@ -625,15 +625,11 @@ fn draw_text_with_font(
     s: &str,
     x: i16,
     y: i16,
-    font: &MonoFont<'_>,
+    font: &MonoFont,
     fg: Rgb565,
     bg: Rgb565,
 ) -> u16 {
-    let style = MonoTextStyleBuilder::new()
-        .font(font)
-        .text_color(fg)
-        .background_color(bg)
-        .build();
+    let style = MonoTextStyle { background_color: Some(bg), ..MonoTextStyle::new(font, fg) };
     let baseline_y = y as i32 + font.baseline as i32;
     Text::new(s, Point::new(x as i32, baseline_y), style)
         .draw(lcd)

@@ -2,11 +2,10 @@
 //! Apps must be built with `--cfg uv21r` and laid out for it; there is no
 //! scaling from 160x128. The emulator compiles this file too.
 
+use crate::ui::fonts::MonoFont;
 use embedded_graphics::{
     geometry::{Point, Size},
-    image::GetPixel,
-    mono_font::MonoFont,
-    pixelcolor::{raw::RawU16, BinaryColor, Rgb565},
+    pixelcolor::{raw::RawU16, Rgb565},
     prelude::*,
     primitives::Rectangle,
 };
@@ -60,7 +59,7 @@ pub fn blit<D: DrawTarget<Color = Rgb565>>(
 /// x after the text.
 pub fn text<D: DrawTarget<Color = Rgb565>>(
     lcd: &mut D, s: &str, x: i16, y: i16, font: u8, fg: Rgb565, bg: Rgb565,
-    big: &MonoFont<'_>, mid: &MonoFont<'_>, small: &MonoFont<'_>,
+    big: &MonoFont, mid: &MonoFont, small: &MonoFont,
 ) -> u16 {
     let f = match font {
         2 => big,
@@ -68,15 +67,10 @@ pub fn text<D: DrawTarget<Color = Rgb565>>(
         _ => small,
     };
     let (w, h) = (f.character_size.width as i32, f.character_size.height as i32);
-    let per_row = f.image.size().width as i32 / w;
     let mut x = x as i32;
-    for c in s.chars() {
-        let index = f.glyph_mapping.index(c) as i32;
-        let from = Point::new(index % per_row * w, index / per_row * h);
+    for c in s.bytes() {
         let cell = area(x, y as i32, w, h);
-        lcd.fill_contiguous(&cell, cell.points().map(|p| {
-            if f.image.pixel(p - cell.top_left + from) == Some(BinaryColor::On) { fg } else { bg }
-        }))
+        lcd.fill_contiguous(&cell, (0..w * h).map(|at| if f.lit(c, at % w, at / w) { fg } else { bg }))
         .ok();
         x += w;
     }
