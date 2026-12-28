@@ -9,10 +9,10 @@ use crate::app::{self, ChannelDisplayMode};
 use crate::device::radio::{Modulation, Power, SubAudio};
 use core::fmt::Write as _;
 use crate::ui::fonts::{FONT_6X10, FONT_9X18};
-use embedded_graphics::mono_font::{ascii::FONT_5X8, MonoFont, MonoTextStyle};
+use crate::ui::fonts::{FONT_5X8, MonoFont, MonoTextStyle};
 use embedded_graphics::pixelcolor::Rgb565;
 use embedded_graphics::prelude::*;
-use embedded_graphics::text::Text;
+use crate::ui::fonts::Text;
 
 /// Clear of what is drawn again while the notice is up.
 const NOTICE_Y: i32 = 43;
