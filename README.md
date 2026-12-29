@@ -8,14 +8,14 @@
 [![Board: BF_UV21_HD_V1.1](https://img.shields.io/badge/board-BF__UV21__HD__V1.1-4a5058)](#check-your-radio-first)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-4a5058)](LICENSE)
 
-[![Download](https://img.shields.io/badge/DOWNLOAD-ffb020?style=for-the-badge)](https://github.com/Pyrodrifter/UV-21R-Radio-Mod/releases/latest) [![Install](https://img.shields.io/badge/INSTALL-20262b?style=for-the-badge)](#install) [![Looks](https://img.shields.io/badge/LOOKS-20262b?style=for-the-badge)](#pick-your-look) [![Apps](https://img.shields.io/badge/APPS-20262b?style=for-the-badge)](#apps) [![Keys](https://img.shields.io/badge/KEYS-20262b?style=for-the-badge)](#keys) [![Guides](https://img.shields.io/badge/GUIDES-20262b?style=for-the-badge)](#guides)
+[![Open BaoForge](https://img.shields.io/badge/OPEN_BAOFORGE-ffb020?style=for-the-badge)](https://pyrodrifter.github.io/Radio-Mod-CPS/app/) [![Download](https://img.shields.io/badge/DOWNLOAD-20262b?style=for-the-badge)](https://github.com/Pyrodrifter/UV-21R-Radio-Mod/releases/latest) [![Install](https://img.shields.io/badge/INSTALL-20262b?style=for-the-badge)](#install) [![Looks](https://img.shields.io/badge/LOOKS-20262b?style=for-the-badge)](#pick-your-look) [![Apps](https://img.shields.io/badge/APPS-20262b?style=for-the-badge)](#apps) [![Keys](https://img.shields.io/badge/KEYS-20262b?style=for-the-badge)](#keys) [![Guides](https://img.shields.io/badge/GUIDES-20262b?style=for-the-badge)](#guides)
 
 <table>
 <tr>
 <td align="center" width="25%"><h3>30</h3><sub>UIs, made for the upright screen</sub></td>
 <td align="center" width="25%"><h3>136</h3><sub>themes</sub></td>
 <td align="center" width="25%"><h3>66</h3><sub>startup pictures and animations</sub></td>
-<td align="center" width="25%"><h3>18</h3><sub>apps, nine at a time</sub></td>
+<td align="center" width="25%"><h3>21</h3><sub>apps, nine at a time</sub></td>
 </tr>
 </table>
 
@@ -25,7 +25,7 @@
 
 <div align="center">
 <img src="docs/screenshots/looks.gif" alt="All 30 home screens in a grid, changing through their four color schemes">
-<br><sub>Every UI has its own menus and four color schemes. Eight have run on a real UV-21R, the other 22 🧪 only on a PC</sub>
+<br><sub>Every UI has its own menus and four color schemes. Eight have run on a real UV-21R, the other 22 🧪 only on a PC.<br>25 of them got new screens after v1.1.1, not tried on a radio yet. <a href="https://pyrodrifter.github.io/Radio-Mod-CPS/app/">BaoForge on the web</a> has them, but the release doesn't yet</sub>
 <br><br>
 <img src="docs/screenshots/animations-3d-5.gif" alt="Art startup animations: Fuji, Pop art, Zen, Jellyfish, Golden tree, Deco, Circles, Lanterns, Whale and Soft clock">
 <br><sub>10 of the 44 startup animations. There are 22 pictures too, or use your own</sub>
@@ -52,7 +52,8 @@
 You need a Baofeng programming cable and a PC. Everything is done with **BaoForge**, one program for all these radios. It
 includes this firmware, all 30 UIs and the apps, and you can start from the factory firmware.
 
-1. **Get it:** [download BaoForge](https://github.com/Pyrodrifter/Radio-Mod-CPS/releases/latest/download/BaoForge.html) and open it in Chrome or Edge, or get the [Windows app](https://github.com/Pyrodrifter/Radio-Mod-CPS/releases/latest).
+1. **Open it:** [run BaoForge on its website](https://pyrodrifter.github.io/Radio-Mod-CPS/app/) in Chrome or Edge. Nothing to install, and always the newest version.
+   There's also a [file that works offline](https://github.com/Pyrodrifter/Radio-Mod-CPS/releases/latest/download/BaoForge.html) and a [Windows app](https://github.com/Pyrodrifter/Radio-Mod-CPS/releases/latest). Those are still version 0.3.4, with older screens and fewer choices.
 2. **Choose UV-21R NRF** at the top.
 3. **Follow the [setup steps](https://github.com/Pyrodrifter/Radio-Mod-CPS#set-up-your-radio):** back up, choose a look, flash and add the apps.
 
@@ -111,6 +112,8 @@ More in [Using the radio](docs/USING.md).
 | **Airband**, civil (108-137 MHz) and military (225-400 MHz) | **Never.** Receive only |
 | Anything else | No |
 
+**Transmit is on from the first start.** Fit an antenna or a dummy load before you press PTT.
+
 PTT, VOX, the TX tone key and the apps all go through this check, and no setting turns it off. You are responsible for
 what you transmit. Most of these frequencies need a licence.
 
@@ -123,7 +126,7 @@ Does it say `TX PROHIBITED`? See [Transmitting](docs/USING.md#transmitting).
 ## Guides
 
 <div align="center">
-<a href="docs/USING.md"><img src="docs/screenshots/card-using.png" width="32%" alt="Using the radio: keys, transmitting and the CPS"></a>
+<a href="docs/USING.md"><img src="docs/screenshots/card-using.png" width="32%" alt="Using the radio: keys, transmitting and BaoForge"></a>
 <a href="docs/APPS.md"><img src="docs/screenshots/card-apps.png" width="32%" alt="Every app and game, with pictures"></a>
 <a href="docs/LOOKS.md"><img src="docs/screenshots/card-looks.png" width="32%" alt="UIs, themes and startup art"></a>
 <a href="docs/TESTED.md"><img src="docs/screenshots/card-tested.png" width="32%" alt="What has been tested"></a>
@@ -133,7 +136,7 @@ Does it say `TX PROHIBITED`? See [Transmitting](docs/USING.md#transmitting).
 
 [Using it](docs/USING.md) · [Apps and games](docs/APPS.md) · [Looks](docs/LOOKS.md) · [What has been tested](docs/TESTED.md) · [Command-line install](docs/INSTALL.md) · [Building from source](docs/BUILDING.md) · [Hardware notes](docs/HARDWARE.md)
 
-The CPS is called [BaoForge](https://github.com/Pyrodrifter/Radio-Mod-CPS). It [works with other radios too](https://github.com/Pyrodrifter/Radio-Mod-CPS#radios), and there's a Windows app.
+[BaoForge](https://github.com/Pyrodrifter/Radio-Mod-CPS), the CPS, is a project of its own. It [works with other radios too](https://github.com/Pyrodrifter/Radio-Mod-CPS#radios).
 
 ## Credits and license
 
