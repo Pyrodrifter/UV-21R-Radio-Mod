@@ -2,8 +2,8 @@
 
 [Back to the README](../README.md)
 
-All of these are in [BaoForge](https://pyrodrifter.github.io/Radio-Mod-CPS/app/), the CPS. The pictures show the newest screens: 25 of the UIs got new ones after
-v1.1.1. BaoForge has them since version 0.4.0. The files in the v1.1.1 release still have the older ones.
+All of these are in [BaoForge](https://pyrodrifter.github.io/Radio-Mod-CPS/app/), the CPS. 25 of the UIs have
+new screens since v1.2.0, and the pictures show those.
 
 ## UIs
 
@@ -19,7 +19,7 @@ from left to right. Reticle, Glacier and Pebble are this project's. The others w
 - **Kestrel**, by [polystirenman](https://github.com/polystirenman/UV-5RM-Kestrel) (GPL-3.0)
 
 They are the same firmware apart from the screens, and every theme works on all of them. In all of
-them, the centre key opens the mode menu, hold **7** is dual watch and hold **9** is screen brightness. Features that only exist in the other projects' own firmware are not included. **Never flash those projects' own files on a UV-21R.** These six have run on a real UV-21R, Reticle also in v1.1.1. Pebble got a new home screen after that, which hasn't.
+them, the centre key opens the mode menu, hold **7** is dual watch and hold **9** is screen brightness. Features that only exist in the other projects' own firmware are not included. **Never flash those projects' own files on a UV-21R.** These six have run on a real UV-21R, Reticle also in v1.1.1. Pebble has a new home screen since v1.2.0, which hasn't.
 
 ### Twenty-four new ones
 

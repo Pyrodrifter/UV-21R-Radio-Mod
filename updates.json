@@ -1,13 +1,13 @@
 {
   "format": "uv-21r-updates-v1",
-  "version": "1.1.1",
-  "date": "2026-12-24",
-  "notes": "Cleaner airband audio and faster scanning, in the standard firmware and all 30 UIs. SSTV and MORSE now transmit on Low power, as they say.",
+  "version": "1.2.0",
+  "date": "2026-12-29",
+  "notes": "New home screens for 25 UIs, 16 bug fixes and a faster squelch, in the standard firmware and all 30 UIs. Three new apps: SIGNAL, DIGITAL and SERIAL. These files have only run in a simulator, so save a backup first.",
   "firmware": {
-    "name": "UV-21R Radio Mod v1.1.1",
-    "path": "firmware/UV-21R_NRF_v1.1.1.BF",
-    "size": 60948,
-    "sha256": "3bfafcc205ca9912b0892c855bf3aef1eab3c6da4708b4f3af69028e6d95f2d5"
+    "name": "UV-21R Radio Mod v1.2.0",
+    "path": "firmware/UV-21R_NRF_v1.2.0.BF",
+    "size": 58412,
+    "sha256": "49a100d6519f0268a0abbdee079dc716f6f92ea551e2e4b96de6193dc8edfd42"
   },
   "apps": [
     {
@@ -47,6 +47,12 @@
       "sha256": "82c9592d66149b8b1f9cbc625a97c1ec12b69a9b53756e5c70298511951d13b5"
     },
     {
+      "name": "DIGITAL",
+      "path": "apps/digital.app",
+      "size": 21156,
+      "sha256": "855ea47232eb9fc46282233d940f98105f962f54814c1d2cbe878f8a6ba98246"
+    },
+    {
       "name": "FM",
       "path": "apps/fm.app",
       "size": 8008,
@@ -55,8 +61,8 @@
     {
       "name": "MORSE",
       "path": "apps/morse.app",
-      "size": 10920,
-      "sha256": "f61bb522468f0df8cba47c1803a42113821ed51243e5868a75f38a6d85ecba46"
+      "size": 10932,
+      "sha256": "bf69dc6829bb98e5d17573a59dbb439b35fbbe8fcada9554d77c1f4725bbefb4"
     },
     {
       "name": "PUZZLES",
@@ -83,10 +89,22 @@
       "sha256": "489a88d9b672e9efb1db48dffe60817fbabae2708a032b7795ef17505fde7ffa"
     },
     {
+      "name": "SERIAL",
+      "path": "apps/serial.app",
+      "size": 12900,
+      "sha256": "fcf59dcab2d1c375db622b18dc22da55aca863c6f9697c4b8d3fab3cd0234f4e"
+    },
+    {
       "name": "SETTINGS",
       "path": "apps/settings.app",
       "size": 23520,
       "sha256": "964f308cffb79302df39134c8a4b369db7c08a1ef433f76867826ef94768ebc7"
+    },
+    {
+      "name": "SIGNAL",
+      "path": "apps/signal.app",
+      "size": 5916,
+      "sha256": "0adf43b930dd5b59924b3958651bec2455f5e9eb59eea357cca88ef18868880d"
     },
     {
       "name": "SIGNAL GRAPH",
@@ -97,8 +115,8 @@
     {
       "name": "SSTV",
       "path": "apps/sstv.app",
-      "size": 6136,
-      "sha256": "e9c87a1aa9f18c52370248aaa97ebe381877e18081b57a43915daa8cb08cf1a2"
+      "size": 6156,
+      "sha256": "6006839a6495d63c390c14966c6548c4f2eeb83ab4859961bd51a411dd6f8c9c"
     },
     {
       "name": "TEXT",
